@@ -15,7 +15,7 @@ export default function AboutPage() {
     <main className="flex-1">
       <PageHeader
         eyebrow="Who We Are"
-        title="About Vastuva Constructions"
+        title="About Arch Sthira"
         description="A founder-led boutique real estate and construction firm with local roots in Mysore."
       />
 

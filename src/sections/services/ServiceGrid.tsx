@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { services } from "@/data/services";
 
 /**
- * Responsive grid of the five core Vastuva Constructions services.
+ * Responsive grid of the five core Arch Sthira services.
  */
 export function ServiceGrid() {
   return (

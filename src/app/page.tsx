@@ -10,7 +10,7 @@ import { TestimonialsSection } from "@/sections/home/TestimonialsSection";
 import { InquirySection } from "@/sections/home/InquirySection";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | Real Estate, Construction & Interiors in Mysore`,
+  title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore`,
   description: siteConfig.description,
 };
 

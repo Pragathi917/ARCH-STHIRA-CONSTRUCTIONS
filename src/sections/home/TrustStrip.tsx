@@ -36,7 +36,7 @@ const TRUST_ICONS: Record<string, ReactNode> = {
 export function TrustStrip() {
   return (
     <section
-      aria-label="Why Vastuva Constructions"
+      aria-label={`Why ${siteConfig.name}`}
       className="bg-ivory border-b border-gold/30 py-10 sm:py-12"
     >
       <Container>

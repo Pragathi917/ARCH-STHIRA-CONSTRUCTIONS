@@ -8,7 +8,7 @@ interface FounderSectionProps {
 }
 
 /**
- * Reusable founder story section highlighting Aditya and Vastuva's
+ * Reusable founder story section highlighting Aditya and Arch Sthira's
  * founder-led boutique approach in Mysore.
  */
 export function FounderSection({
@@ -64,7 +64,7 @@ export function FounderSection({
                 isForest ? "text-ivory/80" : "text-charcoal-muted"
               }`}
             >
-              Vastuva Constructions is led by{" "}
+              {siteConfig.name} is led by{" "}
               <span className={`font-medium ${isForest ? "text-ivory" : "text-charcoal"}`}>
                 {siteConfig.founder.name}
               </span>
@@ -77,7 +77,7 @@ export function FounderSection({
             {compact ? (
               <div className="pt-2">
                 <Button href="/about" variant="outlined" className={isForest ? "text-ivory" : "text-forest"}>
-                  About Vastuva Constructions
+                  About {siteConfig.name}
                 </Button>
               </div>
             ) : (

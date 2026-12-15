@@ -23,16 +23,21 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
+    default: `${siteConfig.nameUpper} | Real Estate & Construction in Mysore`,
+    template: `%s | ${siteConfig.nameUpper}`,
   },
   description: siteConfig.description,
+  openGraph: {
+    siteName: siteConfig.nameUpper,
+    type: "website",
+    locale: "en_IN",
+  },
 };
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: siteConfig.name,
+  name: siteConfig.nameUpper,
   telephone: siteConfig.contact.phoneDisplay,
   email: siteConfig.contact.email,
   openingHours: "Mo-Sa 09:30-18:30",

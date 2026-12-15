@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { HeroVisual } from "@/sections/home/HeroVisual";
+import { siteConfig } from "@/data/site";
 
 let scrollTriggerRegistered = false;
 
@@ -154,7 +155,7 @@ export function HeroSection() {
           >
             <span>Scroll to build</span>
             <span className="h-px flex-1 mx-6 bg-gold/25" aria-hidden="true" />
-            <span>Vastuva Constructions</span>
+            <span>{siteConfig.nameUpper}</span>
           </div>
         </Container>
       </section>

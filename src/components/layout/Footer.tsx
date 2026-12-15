@@ -68,7 +68,7 @@ export function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-ivory/60">
           <p>
-            © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
+            © {siteConfig.copyrightYear} {siteConfig.nameUpper}. All rights reserved.
           </p>
           <p>
             {siteConfig.location.city}, {siteConfig.location.state},{" "}

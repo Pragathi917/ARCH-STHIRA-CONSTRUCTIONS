@@ -24,7 +24,7 @@ const VALUES = [
 ];
 
 /**
- * Core operating principles of Vastuva Constructions.
+ * Core operating principles of Arch Sthira.
  */
 export function ValuesGrid() {
   return (

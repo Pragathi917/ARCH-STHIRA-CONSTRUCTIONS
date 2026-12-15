@@ -101,8 +101,8 @@ export function MobileNav() {
           className="fixed inset-0 z-50 flex flex-col bg-forest-dark text-ivory px-6 py-5"
         >
           <div className="flex items-center justify-between border-b border-gold/25 pb-4">
-            <span className="font-serif text-lg font-semibold tracking-[0.14em] uppercase text-gold">
-              {siteConfig.name}
+            <span className="font-sans text-sm font-semibold tracking-[0.22em] uppercase text-gold">
+              {siteConfig.nameUpper}
             </span>
             <button
               ref={closeRef}

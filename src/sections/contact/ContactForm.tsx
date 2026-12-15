@@ -71,8 +71,9 @@ function validateForm(values: FormValues): FormErrors {
 }
 
 function buildMailtoUrl(values: FormValues): string {
-  const subject = `Project Inquiry: ${values.requirementType} — ${values.name}`;
+  const subject = `[${siteConfig.nameUpper}] Project Inquiry: ${values.requirementType} — ${values.name}`;
   const bodyLines = [
+    `Inquiry for: ${siteConfig.nameUpper}`,
     `Name: ${values.name}`,
     `Phone: ${values.phone}`,
     `Requirement Type: ${values.requirementType}`,

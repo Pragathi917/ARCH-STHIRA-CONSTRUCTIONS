@@ -10,9 +10,10 @@ export interface TrustPoint {
 }
 
 export const siteConfig = {
-  name: "Vastuva Constructions",
+  name: "Arch Sthira",
+  nameUpper: "ARCH STHIRA",
   /** TODO: Replace placeholder URL once the production domain is purchased. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vastuva-constructions.example.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://archsthira.example.com",
   tagline: "Real Estate & Construction Built for Enduring Value.",
   positioning: "Land to Handover",
   description:
