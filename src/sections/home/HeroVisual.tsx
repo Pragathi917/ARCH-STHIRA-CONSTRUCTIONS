@@ -1,14 +1,12 @@
-import { HeroPoster } from "@/sections/home/HeroPoster";
+import { HeroCanvas } from "@/3d/HeroCanvas";
 
 /**
- * Single visual slot wrapper for the hero.
- * Stage 4 renders the static wireframe HeroPoster; Stage 5 swaps in the
- * lazy-loaded 3D canvas while preserving HeroPoster as the fallback.
+ * Hero visual slot rendering HeroCanvas (with HeroPoster fallback).
  */
 export function HeroVisual() {
   return (
-    <div className="w-full min-h-[260px] sm:min-h-[340px] lg:min-h-[420px] flex items-center justify-center">
-      <HeroPoster />
+    <div className="w-full min-h-[280px] sm:min-h-[360px] lg:min-h-[440px] flex items-center justify-center">
+      <HeroCanvas />
     </div>
   );
 }
