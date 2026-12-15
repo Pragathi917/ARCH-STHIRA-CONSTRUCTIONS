@@ -1,24 +1,48 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import { ServiceGrid } from "@/sections/services/ServiceGrid";
+import { ProcessSteps } from "@/sections/shared/ProcessSteps";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Residential construction, commercial development, interiors, renovation, and real estate advisory in Mysore.",
+    "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore.",
 };
 
 export default function ServicesPage() {
   return (
-    <main className="flex-1 pt-28 pb-16">
-      <Container className="space-y-4">
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-forest">
-          Services
-        </h1>
-        <p className="text-charcoal-muted max-w-2xl">
-          Land-to-handover residential, commercial, interiors, renovation, and
-          real estate advisory services in Mysore.
-        </p>
-      </Container>
+    <main className="flex-1">
+      <PageHeader
+        eyebrow="What We Build"
+        title="Services"
+        description="Turnkey residential, commercial, interiors, renovation, and land advisory services delivered across Mysore."
+      />
+
+      <ServiceGrid />
+
+      <ProcessSteps />
+
+      <section className="py-16 sm:py-20 bg-forest-dark text-ivory">
+        <Container className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <p className="text-xs uppercase tracking-[0.25em] text-gold">
+              Start Your Project
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold">
+              Planning a build or interior fit-out in Mysore?
+            </h2>
+            <p className="text-sm sm:text-base text-ivory/75">
+              Share your plot location, approximate area, and timeline for a
+              site consultation.
+            </p>
+          </div>
+          <Button href="/contact" variant="gold" className="shrink-0">
+            Request a Quote
+          </Button>
+        </Container>
+      </section>
     </main>
   );
 }
