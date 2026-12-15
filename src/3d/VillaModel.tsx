@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 interface VillaModelProps {
-  progress: number;
+  progressRef: RefObject<number>;
 }
 
 function clamp01(value: number): number {
@@ -78,7 +78,7 @@ function disposeGroupMaterials(group: THREE.Group | null) {
  * Transitions from architectural gold wireframe (progress = 0) to a
  * finished, warmly lit villa (progress = 1).
  */
-export function VillaModel({ progress }: VillaModelProps) {
+export function VillaModel({ progressRef }: VillaModelProps) {
   const wireGroupRef = useRef<THREE.Group>(null);
   const solidGroupRef = useRef<THREE.Group>(null);
   const roofGroupRef = useRef<THREE.Group>(null);
@@ -117,7 +117,7 @@ export function VillaModel({ progress }: VillaModelProps) {
   }, [geometries, edgeGeometries]);
 
   useFrame(() => {
-    const p = clamp01(progress);
+    const p = clamp01(progressRef.current);
 
     const wireBuild = smoothstep(0, 0.3, p);
     const wallsIn = smoothstep(0.3, 0.65, p);

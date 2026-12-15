@@ -1,20 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { VillaModel } from "@/3d/VillaModel";
 
 interface VillaSceneProps {
-  progress: number;
+  progressRef: RefObject<number>;
   onReady?: () => void;
   onContextLost?: () => void;
+  onInvalidateReady?: (invalidate: () => void) => void;
 }
 
-function CameraRig({ progress }: { progress: number }) {
+function CameraRig({
+  progressRef,
+  onInvalidateReady,
+}: {
+  progressRef: RefObject<number>;
+  onInvalidateReady?: (invalidate: () => void) => void;
+}) {
+  const invalidate = useThree((state) => state.invalidate);
   const pointerTarget = useRef({ x: 0, y: 0 });
   const pointerCurrent = useRef({ x: 0, y: 0 });
   const isFinePointer = useRef(false);
+  const lastProgress = useRef(-1);
+
+  useEffect(() => {
+    onInvalidateReady?.(invalidate);
+  }, [invalidate, onInvalidateReady]);
 
   useEffect(() => {
     if (
@@ -41,6 +54,12 @@ function CameraRig({ progress }: { progress: number }) {
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
     const damp = Math.min(1, delta * 4);
+    const progress = progressRef.current;
+
+    if (Math.abs(progress - lastProgress.current) > 0.0001) {
+      lastProgress.current = progress;
+      state.invalidate();
+    }
 
     if (isFinePointer.current) {
       pointerCurrent.current.x +=
@@ -50,7 +69,8 @@ function CameraRig({ progress }: { progress: number }) {
     }
 
     // Slow orbit with scroll progress + subtle idle drift
-    const baseAngle = Math.PI * 0.24 + progress * 0.35 + Math.sin(t * 0.3) * 0.04;
+    const baseAngle =
+      Math.PI * 0.24 + progress * 0.35 + Math.sin(t * 0.3) * 0.04;
     const radius = 7.6 - progress * 0.4;
     const parallaxX = isFinePointer.current ? pointerCurrent.current.x * 0.35 : 0;
     const parallaxY = isFinePointer.current ? -pointerCurrent.current.y * 0.2 : 0;
@@ -97,9 +117,10 @@ function GoldGroundGrid() {
  * background, IntersectionObserver pause, and WebGL context-loss handling.
  */
 export function VillaScene({
-  progress,
+  progressRef,
   onReady,
   onContextLost,
+  onInvalidateReady,
 }: VillaSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
@@ -157,9 +178,12 @@ export function VillaScene({
           intensity={0.4}
           color="#C9A96E"
         />
-        <CameraRig progress={progress} />
+        <CameraRig
+          progressRef={progressRef}
+          onInvalidateReady={onInvalidateReady}
+        />
         <GoldGroundGrid />
-        <VillaModel progress={progress} />
+        <VillaModel progressRef={progressRef} />
       </Canvas>
     </div>
   );
