@@ -3,6 +3,12 @@ export interface NavLink {
   href: string;
 }
 
+export interface TrustPoint {
+  id: string;
+  title: string;
+  description: string;
+}
+
 export const siteConfig = {
   name: "Vastuva Constructions",
   /** TODO: Replace placeholder URL once the production domain is purchased. */
@@ -45,4 +51,27 @@ export const siteConfig = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
+  /** Replace with verified client statistics when provided. */
+  trustPoints: [
+    {
+      id: "founder-led",
+      title: "Founder-led",
+      description: "Boutique practice led directly by Aditya.",
+    },
+    {
+      id: "local-roots",
+      title: "Local roots in Mysore",
+      description: "Serving Chamundi, Jayalakshmipuram, Ring Road, Vijayanagar & Gokulam.",
+    },
+    {
+      id: "land-to-handover",
+      title: "Land to Handover turnkey",
+      description: "Single-team delivery from land evaluation to key handover.",
+    },
+    {
+      id: "direct-oversight",
+      title: "Direct founder oversight",
+      description: "Consistent on-site accountability across every build.",
+    },
+  ] satisfies TrustPoint[],
 } as const;
