@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Core brand palette from DESIGN.md */
+  --color-forest: #1F3D2B;
+  --color-forest-dark: #14281C;
+  --color-forest-light: #2D553D;
+
+  --color-gold: #C9A96E;
+  --color-gold-light: #DEC597;
+  --color-gold-dark: #A6864C;
+
+  --color-ivory: #F8F5EE;
+  --color-ivory-dark: #EFE9DC;
+
+  --color-charcoal: #222222;
+  --color-charcoal-muted: #555555;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(201, 169, 110, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 169, 110, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
