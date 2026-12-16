@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { PROCESS_STEPS } from "@/data/services";
 
 interface ProcessStepsProps {
+  id?: string;
   eyebrow?: string;
   heading?: string;
   intro?: string;
@@ -11,12 +12,16 @@ interface ProcessStepsProps {
  * Reusable 5-step "Land to Handover" process timeline.
  */
 export function ProcessSteps({
+  id,
   eyebrow = "Our Process",
   heading = "Land to Handover",
   intro = "A clear, single-point workflow from initial site evaluation to final key handover.",
 }: ProcessStepsProps) {
   return (
-    <section className="py-16 sm:py-20 bg-ivory-dark/60 border-y border-gold/25">
+    <section
+      id={id}
+      className="scroll-mt-20 sm:scroll-mt-24 py-16 sm:py-20 bg-ivory-dark/60 border-y border-gold/25"
+    >
       <Container>
         <div className="max-w-2xl space-y-3 mb-10 sm:mb-12">
           <p className="text-xs uppercase tracking-[0.25em] text-gold-dark font-medium">

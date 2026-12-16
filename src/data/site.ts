@@ -17,12 +17,7 @@ export const siteConfig = {
   tagline: "Real Estate & Construction Built for Enduring Value.",
   positioning: "Land to Handover",
   description:
-    "Founder-led boutique real estate, turnkey residential & commercial construction, interiors, and land advisory in Mysore, Karnataka.",
-  founder: {
-    name: "Aditya",
-    role: "Founder & Managing Director",
-    descriptor: "Local Roots in Mysore",
-  },
+    "Boutique real estate, turnkey residential & commercial construction, interiors, and land advisory in Mysore, Karnataka.",
   location: {
     city: "Mysore",
     state: "Karnataka",
@@ -48,16 +43,15 @@ export const siteConfig = {
   navLinks: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Projects", href: "/projects" },
-    { label: "About", href: "/about" },
+    { label: "Process & Experience", href: "/process-experience" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
   /** Replace with verified client statistics when provided. */
   trustPoints: [
     {
-      id: "founder-led",
-      title: "Founder-led",
-      description: "Boutique practice led directly by Aditya.",
+      id: "boutique-rooted",
+      title: "Boutique and locally rooted",
+      description: "Focused boutique practice rooted in Mysore's neighbourhoods.",
     },
     {
       id: "local-roots",
@@ -70,9 +64,9 @@ export const siteConfig = {
       description: "Single-team delivery from land evaluation to key handover.",
     },
     {
-      id: "direct-oversight",
-      title: "Direct founder oversight",
-      description: "Consistent on-site accountability across every build.",
+      id: "hands-on-leadership",
+      title: "Hands-on leadership",
+      description: "Leadership stays directly involved, from land evaluation to key handover.",
     },
   ] satisfies TrustPoint[],
 } as const;

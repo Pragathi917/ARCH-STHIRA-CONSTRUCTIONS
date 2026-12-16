@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/data/site";
 
 const TRUST_ICONS: Record<string, ReactNode> = {
-  "founder-led": (
+  "boutique-rooted": (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
       <circle cx="12" cy="8" r="4" />
       <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" />
@@ -22,7 +22,7 @@ const TRUST_ICONS: Record<string, ReactNode> = {
       <path d="M10 20v-6h4v6" />
     </svg>
   ),
-  "direct-oversight": (
+  "hands-on-leadership": (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
       <path d="M9 11l3 3 6-6" />
       <rect x="4" y="4" width="16" height="16" />
@@ -37,7 +37,7 @@ export function TrustStrip() {
   return (
     <section
       aria-label={`Why ${siteConfig.name}`}
-      className="bg-ivory border-b border-gold/30 py-10 sm:py-12"
+      className="bg-ivory border-b border-gold/30 py-8 sm:py-10"
     >
       <Container>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-gold/30">

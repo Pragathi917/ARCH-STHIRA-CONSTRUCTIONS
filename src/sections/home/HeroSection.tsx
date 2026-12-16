@@ -121,14 +121,14 @@ export function HeroSection() {
               <div className="h-px w-20 bg-gold/75" />
               <p className="text-ivory/80 text-base sm:text-lg max-w-xl leading-relaxed">
                 Turnkey homes, commercial spaces and interiors, built in Mysore
-                with direct founder oversight.
+                with hands-on leadership.
               </p>
               <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
                 <Button href="/contact" variant="gold">
                   Request Site Consultation
                 </Button>
                 <Button
-                  href="/projects"
+                  href="/process-experience#experience"
                   variant="outlined"
                   className="text-ivory"
                 >

@@ -18,7 +18,7 @@ export function Footer() {
               {siteConfig.tagline}
             </p>
             <p className="text-xs uppercase tracking-[0.2em] text-gold">
-              {siteConfig.positioning} · {siteConfig.founder.descriptor}
+              {siteConfig.positioning} · Local Roots in {siteConfig.location.city}
             </p>
           </div>
 

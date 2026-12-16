@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { ProcessSteps } from "@/sections/shared/ProcessSteps";
+import { ProjectFilterGrid } from "@/sections/projects/ProjectFilterGrid";
+import { getProjectCategories, getProjects } from "@/lib/projects";
+
+export const metadata: Metadata = {
+  title: "Process & Experience",
+  description:
+    "How Arch Sthira delivers from Land to Handover, along with representative residential, commercial, interior, and renovation experience in Mysore.",
+};
+
+export default async function ProcessExperiencePage() {
+  const [projects, categories] = await Promise.all([
+    getProjects(),
+    getProjectCategories(),
+  ]);
+
+  return (
+    <main className="flex-1">
+      <PageHeader
+        eyebrow="How We Deliver"
+        title="Process & Experience"
+        description="A structured Land to Handover workflow paired with representative work across Mysore."
+      />
+
+      <ProcessSteps id="process" />
+
+      <ProjectFilterGrid
+        id="experience"
+        projects={projects}
+        categories={categories}
+      />
+    </main>
+  );
+}

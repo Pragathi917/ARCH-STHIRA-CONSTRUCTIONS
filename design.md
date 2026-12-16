@@ -9,3 +9,5 @@ Buttons: primary = gold fill, secondary = outlined. Minimum tap target 44px.
 Mobile: sticky bottom bar with "Call" and "Get a Quote".
 Responsive: mobile-first, test at 360, 390, 768, 1024, 1440, 1920px.
 Performance: 3D hero lazy-loaded, pixel ratio capped, static fallback on low-end devices and for reduced-motion users.
+Pages: Home (/), Services (/services), Process & Experience (/process-experience), Contact (/contact), plus /privacy later (footer link only).
+Project categories (provisional): Residential, Commercial, Interiors, Renovation.

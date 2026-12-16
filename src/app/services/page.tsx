@@ -3,7 +3,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ServiceGrid } from "@/sections/services/ServiceGrid";
-import { ProcessSteps } from "@/sections/shared/ProcessSteps";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -21,8 +20,6 @@ export default function ServicesPage() {
       />
 
       <ServiceGrid />
-
-      <ProcessSteps />
 
       <section className="py-16 sm:py-20 bg-forest-dark text-ivory">
         <Container className="flex flex-col md:flex-row md:items-center justify-between gap-6">

@@ -11,7 +11,7 @@ export function ContactDetails() {
           Direct Contact
         </p>
         <h2 className="font-serif text-2xl sm:text-3xl font-semibold">
-          Speak with {siteConfig.founder.name}
+          Speak with our team
         </h2>
         <div className="h-px w-14 bg-gold/60" />
       </div>
