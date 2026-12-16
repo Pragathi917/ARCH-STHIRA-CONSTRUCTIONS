@@ -1,6 +1,7 @@
 /**
- * Architectural wireframe SVG line drawing of a modern villa.
- * Doubles as the Stage 4 hero visual and Stage 5 low-end / reduced-motion fallback.
+ * Architectural wireframe SVG illustration of the contemporary L-shaped villa,
+ * compound, verandah, cantilevered upper volume, louvre fins, and pool.
+ * Doubles as the initial poster and low-end / reduced-motion fallback.
  */
 export function HeroPoster() {
   return (
@@ -10,146 +11,159 @@ export function HeroPoster() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label="Architectural wireframe illustration of a modern villa"
-        className="w-full max-w-[520px] h-auto"
+        aria-label="Architectural illustration of a contemporary L-shaped villa with compound, verandah, and cantilevered roof"
+        className="w-full max-w-[540px] h-auto"
       >
-        {/* Subtle blueprint dimension baselines */}
-        <line
-          x1="36"
-          y1="336"
-          x2="524"
-          y2="336"
+        {/* Compound boundary & survey baseline */}
+        <polygon
+          points="38,312 280,368 522,312 280,256"
           stroke="#C9A96E"
           strokeOpacity="0.35"
           strokeWidth="1"
           strokeDasharray="4 4"
         />
-        <line
-          x1="52"
-          y1="324"
-          x2="508"
-          y2="324"
-          stroke="#F8F5EE"
-          strokeOpacity="0.25"
-          strokeWidth="1"
-        />
-
-        {/* Ground plinth */}
-        <polygon
-          points="70,324 280,356 490,324 490,310 280,342 70,310"
+        <polyline
+          points="56,308 242,350"
           stroke="#C9A96E"
+          strokeOpacity="0.65"
           strokeWidth="1.25"
         />
-        <polygon
-          points="70,310 280,342 490,310 280,278"
+        <polyline
+          points="318,350 504,308 504,284"
           stroke="#C9A96E"
+          strokeOpacity="0.65"
+          strokeWidth="1.25"
+        />
+        {/* Gate & stepped entrance path */}
+        <line x1="242" y1="350" x2="242" y2="334" stroke="#C9A96E" strokeWidth="1.5" />
+        <line x1="318" y1="350" x2="318" y2="334" stroke="#C9A96E" strokeWidth="1.5" />
+        <polygon
+          points="254,344 306,344 298,320 262,320"
+          stroke="#F8F5EE"
           strokeOpacity="0.45"
           strokeWidth="1"
         />
+        <line x1="264" y1="336" x2="296" y2="336" stroke="#C9A96E" strokeOpacity="0.55" strokeWidth="1" />
+        <line x1="266" y1="328" x2="294" y2="328" stroke="#C9A96E" strokeOpacity="0.55" strokeWidth="1" />
 
-        {/* Lower floor main volume */}
+        {/* Shallow pool outline (right courtyard) */}
         <polygon
-          points="104,296 280,324 280,224 104,196"
-          stroke="#F8F5EE"
-          strokeWidth="1.25"
-        />
-        <polygon
-          points="280,324 446,296 446,196 280,224"
-          stroke="#F8F5EE"
-          strokeOpacity="0.8"
-          strokeWidth="1.25"
-        />
-
-        {/* Ground floor glazing & entrance mullions */}
-        <polygon
-          points="132,298 250,317 250,234 132,215"
+          points="344,322 444,300 416,280 318,302"
+          fill="#1B4D4E"
+          fillOpacity="0.35"
           stroke="#C9A96E"
+          strokeOpacity="0.55"
           strokeWidth="1"
         />
-        <line
-          x1="191"
-          y1="224"
-          x2="191"
-          y2="307"
+
+        {/* Minimal low-poly trees on left compound */}
+        <polygon points="74,286 92,240 110,286" stroke="#2D553D" strokeWidth="1.25" fill="#1F3D2B" fillOpacity="0.55" />
+        <line x1="92" y1="286" x2="92" y2="298" stroke="#C9A96E" strokeOpacity="0.5" strokeWidth="1.25" />
+        <polygon points="104,274 118,238 132,274" stroke="#2D553D" strokeWidth="1.1" fill="#1F3D2B" fillOpacity="0.45" />
+
+        {/* Ground plinth */}
+        <polygon
+          points="102,296 284,332 458,294 458,282 284,320 102,284"
           stroke="#C9A96E"
+          strokeWidth="1.25"
+        />
+
+        {/* Staircase core (rear left) */}
+        <polygon
+          points="116,280 158,288 158,142 116,134"
+          stroke="#F8F5EE"
           strokeOpacity="0.7"
-          strokeWidth="1"
+          strokeWidth="1.2"
+        />
+
+        {/* Ground floor L-shaped volume & deep verandah */}
+        <polygon
+          points="158,288 308,318 308,218 158,188"
+          fill="#14281C"
+          fillOpacity="0.55"
+          stroke="#F8F5EE"
+          strokeWidth="1.25"
         />
         <polygon
-          points="306,317 416,299 416,222 306,240"
+          points="308,318 442,288 442,190 308,218"
+          stroke="#F8F5EE"
+          strokeOpacity="0.85"
+          strokeWidth="1.25"
+        />
+
+        {/* Slim verandah columns */}
+        <line x1="172" y1="288" x2="172" y2="200" stroke="#C9A96E" strokeWidth="1.35" />
+        <line x1="238" y1="302" x2="238" y2="212" stroke="#C9A96E" strokeWidth="1.35" />
+        <line x1="308" y1="316" x2="308" y2="220" stroke="#C9A96E" strokeWidth="1.35" />
+        <line x1="428" y1="290" x2="428" y2="194" stroke="#C9A96E" strokeWidth="1.35" />
+
+        {/* Ground floor glazing & mullions */}
+        <polygon
+          points="184,284 294,306 294,226 184,204"
+          fill="#102117"
+          fillOpacity="0.7"
           stroke="#C9A96E"
-          strokeOpacity="0.85"
+          strokeWidth="1"
+        />
+        <line x1="238" y1="215" x2="238" y2="295" stroke="#C9A96E" strokeOpacity="0.75" strokeWidth="1" />
+
+        {/* Terrace glass railing (left upper) */}
+        <polygon
+          points="126,184 180,195 180,172 126,161"
+          stroke="#C9A96E"
+          strokeOpacity="0.8"
           strokeWidth="1"
         />
 
-        {/* Upper cantilevered villa volume */}
+        {/* Cantilevered first-floor volume */}
         <polygon
-          points="136,198 310,226 310,132 136,104"
+          points="178,196 340,228 340,126 178,94"
+          fill="#14281C"
+          fillOpacity="0.5"
           stroke="#F8F5EE"
           strokeWidth="1.4"
         />
         <polygon
-          points="310,226 468,200 468,106 310,132"
+          points="340,228 470,198 470,98 340,126"
           stroke="#F8F5EE"
           strokeOpacity="0.85"
           strokeWidth="1.4"
         />
 
-        {/* Cantilevered flat roof slab */}
+        {/* Champagne gold vertical louvre fins on upper facade */}
+        <line x1="194" y1="104" x2="194" y2="192" stroke="#C9A96E" strokeWidth="1.25" />
+        <line x1="206" y1="106" x2="206" y2="194" stroke="#C9A96E" strokeWidth="1.25" />
+        <line x1="218" y1="109" x2="218" y2="197" stroke="#C9A96E" strokeWidth="1.25" />
+        <line x1="230" y1="111" x2="230" y2="199" stroke="#C9A96E" strokeWidth="1.25" />
+        <line x1="242" y1="114" x2="242" y2="202" stroke="#C9A96E" strokeWidth="1.25" />
+
+        {/* Upper floor-to-ceiling glazing */}
         <polygon
-          points="116,96 310,128 486,98 292,68"
+          points="258,204 330,218 330,134 258,120"
+          fill="#102117"
+          fillOpacity="0.75"
+          stroke="#C9A96E"
+          strokeWidth="1"
+        />
+        <line x1="294" y1="127" x2="294" y2="211" stroke="#C9A96E" strokeOpacity="0.75" strokeWidth="1" />
+
+        {/* Thin cantilevered flat roof slab + overhang + parapet */}
+        <polygon
+          points="158,86 344,122 488,90 302,56"
           stroke="#C9A96E"
           strokeWidth="1.5"
         />
         <polygon
-          points="116,96 310,128 310,140 116,108"
+          points="158,86 344,122 344,133 158,97"
           stroke="#C9A96E"
           strokeWidth="1.25"
         />
         <polygon
-          points="310,128 486,98 486,110 310,140"
+          points="344,122 488,90 488,101 344,133"
           stroke="#C9A96E"
-          strokeOpacity="0.8"
+          strokeOpacity="0.85"
           strokeWidth="1.25"
         />
-
-        {/* Upper terrace & corner column */}
-        <line
-          x1="446"
-          y1="196"
-          x2="446"
-          y2="115"
-          stroke="#C9A96E"
-          strokeWidth="1.25"
-        />
-        <polygon
-          points="162,188 286,208 286,144 162,124"
-          stroke="#C9A96E"
-          strokeWidth="1"
-        />
-        <line
-          x1="224"
-          y1="134"
-          x2="224"
-          y2="198"
-          stroke="#C9A96E"
-          strokeOpacity="0.65"
-          strokeWidth="1"
-        />
-
-        {/* Architectural elevation tick marks */}
-        <line
-          x1="70"
-          y1="96"
-          x2="70"
-          y2="324"
-          stroke="#C9A96E"
-          strokeOpacity="0.3"
-          strokeWidth="1"
-          strokeDasharray="3 3"
-        />
-        <circle cx="70" cy="96" r="2.5" stroke="#C9A96E" strokeWidth="1" />
-        <circle cx="70" cy="324" r="2.5" stroke="#C9A96E" strokeWidth="1" />
       </svg>
     </div>
   );
