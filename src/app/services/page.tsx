@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { ServiceGrid } from "@/sections/services/ServiceGrid";
+import { ServiceExplorer } from "@/sections/services/ServiceExplorer";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -19,7 +19,7 @@ export default function ServicesPage() {
         description="Turnkey residential, commercial, interiors, renovation, and land advisory services delivered across Mysore."
       />
 
-      <ServiceGrid />
+      <ServiceExplorer />
 
       <section className="py-16 sm:py-20 bg-forest-dark text-ivory">
         <Container className="flex flex-col md:flex-row md:items-center justify-between gap-6">

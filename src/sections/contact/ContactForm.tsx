@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { siteConfig } from "@/data/site";
 import { services } from "@/data/services";
 import { Button } from "@/components/ui/Button";
@@ -100,6 +100,18 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("service");
+    if (!param) return;
+    const matched = services.find((service) => service.id === param);
+    if (!matched) return;
+
+    const rafId = requestAnimationFrame(() => {
+      setValues((prev) => ({ ...prev, requirementType: matched.title }));
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, []);
 
   const updateField = <K extends keyof FormValues>(
     field: K,
@@ -250,6 +262,7 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
                 {service.title}
               </option>
             ))}
+            <option value="Other">Other</option>
           </select>
           {errors.requirementType && (
             <p

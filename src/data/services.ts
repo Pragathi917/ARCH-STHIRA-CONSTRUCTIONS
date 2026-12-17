@@ -1,6 +1,7 @@
 export interface ServiceItem {
   id: string;
   title: string;
+  shortSummary: string;
   summary: string;
   deliverables: string[];
 }
@@ -15,6 +16,8 @@ export const services: ServiceItem[] = [
   {
     id: "residential",
     title: "Residential Construction",
+    shortSummary:
+      "Custom villas, duplexes, and modern homes built end-to-end in Mysore.",
     summary:
       "End-to-end residential building tailored for homeowners and plot owners in Mysore.",
     deliverables: [
@@ -27,6 +30,8 @@ export const services: ServiceItem[] = [
   {
     id: "commercial",
     title: "Commercial Construction",
+    shortSummary:
+      "Retail arcades and office spaces built for businesses and investors.",
     summary:
       "Functional, enduring commercial spaces built for investors and growing businesses.",
     deliverables: [
@@ -38,6 +43,8 @@ export const services: ServiceItem[] = [
   {
     id: "interiors",
     title: "Interiors",
+    shortSummary:
+      "Residential and workplace interiors designed and built under one roof.",
     summary:
       "Cohesive residential and workplace interiors designed and executed under one roof.",
     deliverables: [
@@ -51,6 +58,8 @@ export const services: ServiceItem[] = [
   {
     id: "renovation",
     title: "Renovation & Civil Contracting",
+    shortSummary:
+      "Building extensions, remodeling, and reliable civil contracting.",
     summary:
       "Thoughtful upgrades, structural extensions, and reliable civil execution for existing properties.",
     deliverables: [
@@ -62,6 +71,8 @@ export const services: ServiceItem[] = [
   {
     id: "real-estate",
     title: "Real Estate & Land Advisory",
+    shortSummary:
+      "Site feasibility, documentation support, and valuation guidance in Mysore.",
     summary:
       "Clear, grounded guidance before you acquire, develop, or value land in Mysore.",
     deliverables: [
