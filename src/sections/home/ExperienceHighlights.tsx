@@ -31,11 +31,22 @@ export async function ExperienceHighlights() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featured.map((project) => (
-            <ProjectCard key={project.id} project={project} headingLevel="h3" />
-          ))}
-        </div>
+        {featured.length === 0 ? (
+          <div className="border border-gold/30 bg-ivory-dark/40 p-8 sm:p-10 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-charcoal-muted text-sm sm:text-base">
+              New projects are being added. Contact us to see our work
+            </p>
+            <Button href="/contact" variant="gold" className="self-start shrink-0">
+              Contact Us
+            </Button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featured.map((project) => (
+              <ProjectCard key={project.id} project={project} headingLevel="h3" />
+            ))}
+          </div>
+        )}
       </Container>
     </section>
   );

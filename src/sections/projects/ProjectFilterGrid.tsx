@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import type { Project, ProjectCategory } from "@/lib/projects";
 
@@ -47,44 +48,57 @@ export function ProjectFilterGrid({
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-gold/25">
-          <div
-            role="group"
-            aria-label="Filter projects by category"
-            className="flex flex-wrap gap-2.5"
-          >
-            {filterOptions.map((category) => {
-              const active = selected === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelected(category)}
-                  aria-pressed={active}
-                  className={`min-h-11 px-4 py-2 text-sm tracking-wide rounded-xs border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-                    active
-                      ? "bg-forest text-ivory border-forest font-medium"
-                      : "bg-ivory text-charcoal border-gold/40 hover:border-forest hover:text-forest"
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
+        {projects.length === 0 ? (
+          <div className="border border-gold/30 bg-ivory-dark/40 p-8 sm:p-10 rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-charcoal-muted text-sm sm:text-base">
+              New projects are being added. Contact us to see our work
+            </p>
+            <Button href="/contact" variant="gold" className="self-start shrink-0">
+              Contact Us
+            </Button>
           </div>
+        ) : (
+          <>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-gold/25">
+              <div
+                role="group"
+                aria-label="Filter projects by category"
+                className="flex flex-wrap gap-2.5"
+              >
+                {filterOptions.map((category) => {
+                  const active = selected === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => setSelected(category)}
+                      aria-pressed={active}
+                      className={`min-h-11 px-4 py-2 text-sm tracking-wide rounded-xs border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                        active
+                          ? "bg-forest text-ivory border-forest font-medium"
+                          : "bg-ivory text-charcoal border-gold/40 hover:border-forest hover:text-forest"
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
 
-          <p aria-live="polite" className="text-sm text-charcoal-muted">
-            Showing {filtered.length}{" "}
-            {filtered.length === 1 ? "project" : "projects"}
-            {selected !== "All" ? ` in ${selected}` : ""}
-          </p>
-        </div>
+              <p aria-live="polite" className="text-sm text-charcoal-muted">
+                Showing {filtered.length}{" "}
+                {filtered.length === 1 ? "project" : "projects"}
+                {selected !== "All" ? ` in ${selected}` : ""}
+              </p>
+            </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filtered.map((project) => (
-            <ProjectCard key={project.id} project={project} headingLevel="h3" />
-          ))}
-        </div>
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {filtered.map((project) => (
+                <ProjectCard key={project.id} project={project} headingLevel="h3" />
+              ))}
+            </div>
+          </>
+        )}
       </Container>
     </section>
   );

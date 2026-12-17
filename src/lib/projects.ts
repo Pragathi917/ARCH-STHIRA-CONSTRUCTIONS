@@ -1,4 +1,8 @@
 import { seedProjects } from "@/data/projects";
+import { sanityClient } from "@/lib/sanity/client";
+import { hasSanityEnv } from "@/lib/sanity/env";
+import { urlFor } from "@/lib/sanity/image";
+import { PROJECTS_QUERY } from "@/lib/sanity/queries";
 
 /**
  * Project categories follow the core services.
@@ -18,6 +22,8 @@ export interface ProjectImage {
   alt: string;
   width: number;
   height: number;
+  blurDataURL?: string;
+  caption?: string;
 }
 
 export interface Project {
@@ -27,20 +33,140 @@ export interface Project {
   /** Categories are provisional pending client confirmation. */
   category: ProjectCategory;
   location: string;
-  year?: string;
+  year?: number | string;
   summary: string;
   status?: string;
   featured: boolean;
+  displayOrder?: number;
   coverImage?: ProjectImage;
   gallery?: ProjectImage[];
 }
 
+interface SanityImageAsset {
+  _id?: string;
+  url?: string;
+  metadata?: {
+    dimensions?: {
+      width?: number;
+      height?: number;
+    };
+    lqip?: string;
+  };
+}
+
+interface SanityProjectImageField {
+  asset?: SanityImageAsset | null;
+  hotspot?: unknown;
+  crop?: unknown;
+  alt?: string | null;
+  caption?: string | null;
+}
+
+interface SanityProjectDoc {
+  id: string;
+  slug?: string | null;
+  title?: string | null;
+  category?: string | null;
+  location?: string | null;
+  year?: number | null;
+  status?: string | null;
+  summary?: string | null;
+  featured?: boolean | null;
+  displayOrder?: number | null;
+  coverImage?: SanityProjectImageField | null;
+  gallery?: SanityProjectImageField[] | null;
+}
+
+function isValidCategory(value: unknown): value is ProjectCategory {
+  return (
+    typeof value === "string" &&
+    (PROJECT_CATEGORIES as readonly string[]).includes(value)
+  );
+}
+
+function mapSanityImage(
+  field: SanityProjectImageField | null | undefined,
+  width: number,
+  fallbackAlt: string
+): ProjectImage | undefined {
+  if (!field?.asset?._id) return undefined;
+  const src = urlFor(field as Parameters<typeof urlFor>[0], width);
+  if (!src) return undefined;
+
+  const dims = field.asset.metadata?.dimensions;
+  return {
+    src,
+    alt: field.alt?.trim() || fallbackAlt,
+    width: dims?.width ?? width,
+    height: dims?.height ?? Math.round(width * 0.625),
+    blurDataURL: field.asset.metadata?.lqip ?? undefined,
+    caption: field.caption ?? undefined,
+  };
+}
+
+function mapSanityDocToProject(doc: SanityProjectDoc): Project {
+  const title = doc.title?.trim() || "Untitled Project";
+  const category: ProjectCategory = isValidCategory(doc.category)
+    ? doc.category
+    : "Residential";
+
+  const gallery = (doc.gallery ?? [])
+    .map((item) => mapSanityImage(item, 1600, title))
+    .filter((img): img is ProjectImage => Boolean(img));
+
+  return {
+    id: doc.id,
+    slug: doc.slug?.trim() || doc.id,
+    title,
+    category,
+    location: doc.location?.trim() || "Mysore",
+    year: doc.year ?? undefined,
+    summary: doc.summary?.trim() || "",
+    status: doc.status ?? undefined,
+    featured: Boolean(doc.featured),
+    displayOrder: doc.displayOrder ?? undefined,
+    coverImage: mapSanityImage(doc.coverImage, 1200, title),
+    gallery: gallery.length > 0 ? gallery : undefined,
+  };
+}
+
+function shouldUseSeedData(): boolean {
+  return process.env.USE_SEED_PROJECTS === "true" || !hasSanityEnv();
+}
+
 /**
- * Returns all projects. Designed as an async data-access boundary so a CMS
- * can replace the seed data later without changing callers.
+ * Returns all projects from Sanity (or local seed data when USE_SEED_PROJECTS=true
+ * or Sanity env vars are missing). Falls back to seed data on fetch errors.
  */
 export async function getProjects(): Promise<Project[]> {
-  return seedProjects;
+  if (shouldUseSeedData() || !sanityClient) {
+    return seedProjects;
+  }
+
+  try {
+    const docs = await sanityClient.fetch<SanityProjectDoc[]>(
+      PROJECTS_QUERY,
+      {},
+      {
+        next: {
+          revalidate: 60,
+          tags: ["project"],
+        },
+      }
+    );
+
+    if (!Array.isArray(docs) || docs.length === 0) {
+      return [];
+    }
+
+    return docs.map(mapSanityDocToProject);
+  } catch (error) {
+    console.error(
+      "Failed to fetch projects from Sanity; falling back to seed data:",
+      error
+    );
+    return seedProjects;
+  }
 }
 
 /**
@@ -52,8 +178,10 @@ export async function getFeaturedProjects(n = 3): Promise<Project[]> {
 }
 
 /**
- * Returns the ordered list of project categories.
+ * Returns only categories that have at least one project, in canonical order.
  */
 export async function getProjectCategories(): Promise<readonly ProjectCategory[]> {
-  return PROJECT_CATEGORIES;
+  const all = await getProjects();
+  const present = new Set<ProjectCategory>(all.map((p) => p.category));
+  return PROJECT_CATEGORIES.filter((cat) => present.has(cat));
 }

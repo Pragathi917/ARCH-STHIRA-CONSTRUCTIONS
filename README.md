@@ -34,3 +34,51 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## CMS (Sanity Studio & Revalidation)
+
+The **Experience** (projects) section is backed by a standalone Sanity Studio in `./studio` (Project ID: `efxa9kpq`, Dataset: `production`). The Studio is intentionally kept separate from the Next.js app bundle.
+
+### Environment Variables
+
+Copy `.env.example` to `.env.local` and configure:
+
+- `NEXT_PUBLIC_SANITY_PROJECT_ID`: `efxa9kpq`
+- `NEXT_PUBLIC_SANITY_DATASET`: `production`
+- `NEXT_PUBLIC_SANITY_API_VERSION`: API version date (e.g. `2026-12-17`)
+- `SANITY_REVALIDATE_SECRET`: Random secret string used to verify Sanity webhook signatures at `/api/revalidate`
+- `USE_SEED_PROJECTS`: Set to `true` to force local placeholder seed data from `src/data/projects.ts` instead of querying Sanity
+
+### Running the Studio Locally
+
+```bash
+cd studio
+npm run dev
+```
+
+### Deploying the Studio
+
+```bash
+cd studio
+npx sanity deploy
+```
+
+After deploying, update the Studio URL placeholder in `docs/CLIENT-GUIDE.md`.
+
+### Setting Up the Revalidation Webhook (After Deployment)
+
+The Next.js app caches Sanity project queries for 60 seconds under the `"project"` cache tag and exposes `POST /api/revalidate` for instant updates:
+
+1. Open [sanity.io/manage](https://www.sanity.io/manage) → project `efxa9kpq` → **API** → **Webhooks** → **Create webhook**.
+2. Set **Name** to `Revalidate Experience` and **URL** to `https://<your-deployed-domain>/api/revalidate`.
+3. Set **Dataset** to `production`.
+4. Under **Trigger on**, select **Create**, **Update**, and **Delete**.
+5. Set **Filter** (GROQ-powered) to `_type == "project"`.
+6. Set **Secret** to the exact value of `SANITY_REVALIDATE_SECRET` configured in your hosting environment.
+
+### Adding a New Category or Field
+
+1. **Studio schema:** Add the category option or field in `studio/schemaTypes/project.ts`.
+2. **GROQ query:** Include any new field in `PROJECTS_QUERY` inside `src/lib/sanity/queries.ts`.
+3. **App data layer:** Update `PROJECT_CATEGORIES`, the `Project` interface, and `mapSanityDocToProject` in `src/lib/projects.ts`.
+

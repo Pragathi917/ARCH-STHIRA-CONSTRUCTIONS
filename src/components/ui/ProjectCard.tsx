@@ -22,6 +22,9 @@ export function ProjectCard({ project, headingLevel = "h3" }: ProjectCardProps) 
             alt={project.coverImage.alt}
             width={project.coverImage.width}
             height={project.coverImage.height}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            placeholder={project.coverImage.blurDataURL ? "blur" : undefined}
+            blurDataURL={project.coverImage.blurDataURL}
             className="h-full w-full object-cover"
           />
         </div>
