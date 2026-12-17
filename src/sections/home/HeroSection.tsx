@@ -121,6 +121,7 @@ export function HeroSection() {
           syncProgress();
         },
       });
+      ScrollTrigger.refresh();
     }, trackRef);
 
     const handleOrientationChange = () => {
