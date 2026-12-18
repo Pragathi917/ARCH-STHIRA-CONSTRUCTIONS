@@ -7,7 +7,7 @@ import { ServiceExplorer } from "@/sections/services/ServiceExplorer";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore.",
+    "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore and Mandya.",
 };
 
 export default function ServicesPage() {
@@ -16,7 +16,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="What We Build"
         title="Services"
-        description="Turnkey residential, commercial, interiors, renovation, and land advisory services delivered across Mysore."
+        description="Turnkey residential, commercial, interiors, renovation, and land advisory services delivered across Mysore and Mandya."
       />
 
       <ServiceExplorer />
@@ -28,7 +28,7 @@ export default function ServicesPage() {
               Start Your Project
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold">
-              Planning a build or interior fit-out in Mysore?
+              Planning a build or interior fit-out in Mysore or Mandya?
             </h2>
             <p className="text-sm sm:text-base text-ivory/75">
               Share your plot location, approximate area, and timeline for a

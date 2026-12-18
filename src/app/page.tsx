@@ -7,7 +7,7 @@ import { ExperienceHighlights } from "@/sections/home/ExperienceHighlights";
 import { CtaBand } from "@/sections/home/CtaBand";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore`,
+  title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore & Mandya`,
   description: siteConfig.description,
 };
 

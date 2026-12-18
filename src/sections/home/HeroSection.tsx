@@ -140,28 +140,26 @@ export function HeroSection() {
   return (
     <div
       ref={trackRef}
-      className={`bg-forest-dark ${
-        is3DActive ? "min-h-[200svh] md:min-h-[260svh]" : "min-h-[100svh]"
-      }`}
+      className={`bg-forest-dark ${is3DActive ? "min-h-[200svh] md:min-h-[260svh]" : "min-h-[100svh]"
+        }`}
     >
       <section
-        className={`${
-          is3DActive ? "sticky top-0 h-[100svh]" : "relative min-h-[100svh]"
-        } bg-forest-dark blueprint-grid text-ivory flex flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10 border-b border-gold/25`}
+        className={`${is3DActive ? "sticky top-0 h-[100svh]" : "relative min-h-[100svh]"
+          } bg-forest-dark blueprint-grid text-ivory flex flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10 border-b border-gold/25`}
       >
         <Container className="relative flex-1 flex items-center">
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center py-4 sm:py-8">
             <div className="lg:col-span-6 space-y-6 animate-fade-up">
               <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium">
-                Mysore, Karnataka
+                Mysore, Mandya, Karnataka
               </p>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.08]">
-                Land to Handover.
+                From Land to Hand.
               </h1>
               <div className="h-px w-20 bg-gold/75" />
               <p className="text-ivory/80 text-base sm:text-lg max-w-xl leading-relaxed">
-                Turnkey homes, commercial spaces and interiors, built in Mysore
-                with hands-on leadership.
+                Turnkey homes, commercial spaces and interiors, built across
+                Mysore and Mandya with hands-on leadership.
               </p>
               <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
                 <Button href="/contact" variant="gold">
@@ -201,13 +199,12 @@ export function HeroSection() {
                     {STORY_CAPTIONS.map((label, idx) => (
                       <span
                         key={label}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          idx === stageIndex
+                        className={`h-1.5 rounded-full transition-all duration-300 ${idx === stageIndex
                             ? "w-5 bg-gold"
                             : idx < stageIndex
                               ? "w-2 bg-gold/60"
                               : "w-2 bg-gold/25"
-                        }`}
+                          }`}
                       />
                     ))}
                   </div>
@@ -226,13 +223,12 @@ export function HeroSection() {
                 {STORY_CAPTIONS.map((label, idx) => (
                   <span
                     key={label}
-                    className={`w-1 rounded-full transition-all duration-300 ${
-                      idx === stageIndex
+                    className={`w-1 rounded-full transition-all duration-300 ${idx === stageIndex
                         ? "h-6 bg-gold"
                         : idx < stageIndex
                           ? "h-2.5 bg-gold/60"
                           : "h-2.5 bg-gold/25"
-                    }`}
+                      }`}
                   />
                 ))}
               </div>

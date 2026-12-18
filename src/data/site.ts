@@ -22,9 +22,9 @@ export const siteConfig = {
   tagline: "Real Estate & Construction Built for Enduring Value.",
   positioning: "Land to Handover",
   description:
-    "Boutique real estate, turnkey residential & commercial construction, interiors, and land advisory in Mysore, Karnataka.",
+    "Boutique real estate, turnkey residential & commercial construction, interiors, and land advisory in Mysore & Mandya, Karnataka.",
   location: {
-    city: "Mysore",
+    city: "Mysore, Mandya",
     state: "Karnataka",
     country: "India",
     serviceAreas: [
@@ -33,6 +33,7 @@ export const siteConfig = {
       "Hinkal / Ring Road",
       "Vijayanagar",
       "Gokulam",
+      "Mandya",
     ],
   },
   contact: {
@@ -64,9 +65,9 @@ export const siteConfig = {
     },
     {
       id: "local-roots",
-      title: "Local roots in Mysore",
+      title: "Local roots in Mysore & Mandya",
       description:
-        "Serving Chamundi, Jayalakshmipuram, Ring Road, Vijayanagar & Gokulam.",
+        "Serving Chamundi, Jayalakshmipuram, Ring Road, Vijayanagar, Gokulam & Mandya.",
     },
     {
       id: "land-to-handover",

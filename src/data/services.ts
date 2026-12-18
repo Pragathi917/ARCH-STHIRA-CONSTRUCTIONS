@@ -17,9 +17,9 @@ export const services: ServiceItem[] = [
     id: "residential",
     title: "Residential Construction",
     shortSummary:
-      "Custom villas, duplexes, and modern homes built end-to-end in Mysore.",
+      "Custom villas, duplexes, and modern homes built in Mysore & Mandya.",
     summary:
-      "End-to-end residential building tailored for homeowners and plot owners in Mysore.",
+      "End-to-end residential building tailored for homeowners and plot owners in Mysore and Mandya.",
     deliverables: [
       "Custom villas",
       "Housing projects",
@@ -72,9 +72,9 @@ export const services: ServiceItem[] = [
     id: "real-estate",
     title: "Real Estate & Land Advisory",
     shortSummary:
-      "Site feasibility, documentation support, and valuation guidance in Mysore.",
+      "Site feasibility, documentation, and valuation guidance in Mysore & Mandya.",
     summary:
-      "Clear, grounded guidance before you acquire, develop, or value land in Mysore.",
+      "Clear, grounded guidance before you acquire, develop, or value land in Mysore and Mandya.",
     deliverables: [
       "Site and project feasibility",
       "Property documentation support",

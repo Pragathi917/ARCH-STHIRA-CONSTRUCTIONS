@@ -7,7 +7,7 @@ import { getProjectCategories, getProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Process & Experience",
   description:
-    "How Arch Sthira delivers from Land to Handover, along with representative residential, commercial, interior, and renovation experience in Mysore.",
+    "How Arch Sthira delivers from Land to Handover, along with representative residential, commercial, interior, and renovation experience in Mysore and Mandya.",
 };
 
 export default async function ProcessExperiencePage() {
@@ -21,7 +21,7 @@ export default async function ProcessExperiencePage() {
       <PageHeader
         eyebrow="How We Deliver"
         title="Process & Experience"
-        description="A structured Land to Handover workflow paired with representative work across Mysore."
+        description="A structured Land to Handover workflow paired with representative work across Mysore and Mandya."
       />
 
       <ProcessSteps id="process" />

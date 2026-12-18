@@ -7,7 +7,7 @@ import { ContactDetails } from "@/sections/contact/ContactDetails";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Request a quote or site consultation with Arch Sthira in Mysore. Call us or send your project details.",
+    "Request a quote or site consultation with Arch Sthira in Mysore and Mandya. Call us or send your project details.",
 };
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Get in Touch"
         title="Contact & Site Consultation"
-        description="Share your plot location, approximate area, and requirement type to schedule a consultation in Mysore."
+        description="Share your plot location, approximate area, and requirement type to schedule a consultation in Mysore or Mandya."
       />
 
       <section className="py-16 sm:py-20">

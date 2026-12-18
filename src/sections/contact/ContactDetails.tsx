@@ -56,14 +56,7 @@ export function ContactDetails() {
           <dd className="text-ivory/85">{siteConfig.contact.hours}</dd>
         </div>
 
-        <div>
-          <dt className="text-xs uppercase tracking-[0.18em] text-gold mb-1">
-            Office Address
-          </dt>
-          <dd className="text-ivory/75 italic">
-            {siteConfig.contact.address ?? "Address to be added"}
-          </dd>
-        </div>
+
 
         <div>
           <dt className="text-xs uppercase tracking-[0.18em] text-gold mb-1">

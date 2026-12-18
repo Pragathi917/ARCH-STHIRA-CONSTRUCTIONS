@@ -23,7 +23,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.nameUpper} | Real Estate & Construction in Mysore`,
+    default: `${siteConfig.nameUpper} | Real Estate & Construction in Mysore & Mandya`,
     template: `%s | ${siteConfig.nameUpper}`,
   },
   description: siteConfig.description,
@@ -41,10 +41,16 @@ const localBusinessJsonLd = {
   telephone: siteConfig.contact.phones.map((p) => p.display),
   email: siteConfig.contact.email,
   openingHours: "Mo-Sa 09:30-18:30",
-  areaServed: {
-    "@type": "City",
-    name: siteConfig.location.city,
-  },
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Mysore",
+    },
+    {
+      "@type": "City",
+      name: "Mandya",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

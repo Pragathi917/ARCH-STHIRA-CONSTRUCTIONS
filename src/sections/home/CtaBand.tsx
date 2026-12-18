@@ -14,7 +14,7 @@ export function CtaBand() {
             Site Consultation
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold">
-            Planning a build or interior fit-out in Mysore?
+            Planning a build or interior fit-out in Mysore or Mandya?
           </h2>
         </div>
         <div className="flex flex-col sm:flex-row gap-3.5 shrink-0">

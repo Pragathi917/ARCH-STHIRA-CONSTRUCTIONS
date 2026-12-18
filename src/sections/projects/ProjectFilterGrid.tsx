@@ -43,7 +43,7 @@ export function ProjectFilterGrid({
           <div className="h-px w-16 bg-gold" />
           <p className="text-charcoal-muted text-sm sm:text-base">
             Representative residential, commercial, interior, and renovation
-            work across Mysore. Placeholder details are shown until final project
+            work across Mysore and Mandya. Placeholder details are shown until final project
             photography is provided.
           </p>
         </div>

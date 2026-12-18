@@ -1,9 +1,9 @@
 # ARCH STHIRA: Website Brief
 
 Tagline: Real Estate & Construction Built for Enduring Value.
-Location: Mysore, Karnataka, India. Areas: Chamundi, Jayalakshmipuram, Hinkal/Ring Road, Vijayanagar, Gokulam.
+Location: Mysore & Mandya, Karnataka, India. Areas: Chamundi, Jayalakshmipuram, Hinkal/Ring Road, Vijayanagar, Gokulam, Mandya.
 Positioning: Boutique and locally rooted practice with hands-on leadership and a "Land to Handover" turnkey service. Copyright 2026.
-Trust points: Transparent documentation, Local roots in Mysore, Land to Handover turnkey, Hands-on leadership.
+Trust points: Transparent documentation, Local roots in Mysore & Mandya, Land to Handover turnkey, Hands-on leadership.
 Hero headline: "Land to Handover."
 Contact: phones +91 82772 35796, +91 63611 41714, +91 93535 28033, email archsthira@gmail.com, hours Mon–Sat 9:30 AM–6:30 PM IST.
 

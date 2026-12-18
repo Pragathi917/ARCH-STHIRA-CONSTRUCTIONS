@@ -17,9 +17,6 @@ export function Footer() {
             <p className="text-sm text-ivory/75 max-w-sm leading-relaxed">
               {siteConfig.tagline}
             </p>
-            <p className="text-xs uppercase tracking-[0.2em] text-gold">
-              {siteConfig.positioning} · Local Roots in {siteConfig.location.city}
-            </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
