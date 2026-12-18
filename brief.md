@@ -3,7 +3,9 @@
 Tagline: Real Estate & Construction Built for Enduring Value.
 Location: Mysore, Karnataka, India. Areas: Chamundi, Jayalakshmipuram, Hinkal/Ring Road, Vijayanagar, Gokulam.
 Positioning: Boutique and locally rooted practice with hands-on leadership and a "Land to Handover" turnkey service. Copyright 2026.
-Contact: phone +91 9180472316, email Adithyalsgowda@gmail.com, hours Mon–Sat 9:30 AM–6:30 PM IST.
+Trust points: Transparent documentation, Local roots in Mysore, Land to Handover turnkey, Hands-on leadership.
+Hero headline: "Land to Handover."
+Contact: phones +91 82772 35796, +91 63611 41714, +91 93535 28033, email archsthira@gmail.com, hours Mon–Sat 9:30 AM–6:30 PM IST.
 
 Services: Residential (villas, housing projects, turnkey duplexes, modern homes); Commercial (retail arcades, office towers, commercial development); Interiors (residential/office fit-outs, modular kitchens/wardrobes, custom woodwork, 3D layouts, architectural lighting); Renovation & civil contracting (extensions, remodeling); Real Estate & land advisory (feasibility, documentation, valuation).
 

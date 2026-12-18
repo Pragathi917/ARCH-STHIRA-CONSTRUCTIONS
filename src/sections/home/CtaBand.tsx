@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { siteConfig } from "@/data/site";
+import { CallMenu } from "@/components/ui/CallMenu";
 
 /**
  * Closing CTA band for the Home page with consultation and call actions.
@@ -21,13 +21,7 @@ export function CtaBand() {
           <Button href="/contact" variant="gold">
             Request Site Consultation
           </Button>
-          <Button
-            href={siteConfig.contact.phoneHref}
-            variant="outlined"
-            className="text-ivory"
-          >
-            Call
-          </Button>
+          <CallMenu buttonClassName="w-full sm:w-auto text-ivory" />
         </div>
       </Container>
     </section>

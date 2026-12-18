@@ -38,7 +38,7 @@ const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: siteConfig.nameUpper,
-  telephone: siteConfig.contact.phoneDisplay,
+  telephone: siteConfig.contact.phones.map((p) => p.display),
   email: siteConfig.contact.email,
   openingHours: "Mo-Sa 09:30-18:30",
   areaServed: {

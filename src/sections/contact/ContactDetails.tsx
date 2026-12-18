@@ -21,13 +21,17 @@ export function ContactDetails() {
           <dt className="text-xs uppercase tracking-[0.18em] text-gold mb-1">
             Phone
           </dt>
-          <dd>
-            <a
-              href={siteConfig.contact.phoneHref}
-              className="text-base text-ivory hover:text-gold transition-colors"
-            >
-              {siteConfig.contact.phoneDisplay}
-            </a>
+          <dd className="space-y-1.5">
+            {siteConfig.contact.phones.map((phone) => (
+              <div key={phone.href}>
+                <a
+                  href={phone.href}
+                  className="text-base text-ivory hover:text-gold transition-colors"
+                >
+                  {phone.display}
+                </a>
+              </div>
+            ))}
           </dd>
         </div>
 

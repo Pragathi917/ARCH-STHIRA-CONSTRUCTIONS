@@ -7,7 +7,7 @@ import { ContactDetails } from "@/sections/contact/ContactDetails";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Request a quote or site consultation with Arch Sthira in Mysore. Call +91 9180472316 or send your project details.",
+    "Request a quote or site consultation with Arch Sthira in Mysore. Call us or send your project details.",
 };
 
 export default function ContactPage() {

@@ -9,6 +9,11 @@ export interface TrustPoint {
   description: string;
 }
 
+export interface PhoneNumber {
+  display: string;
+  href: string;
+}
+
 export const siteConfig = {
   name: "Arch Sthira",
   nameUpper: "ARCH STHIRA",
@@ -31,10 +36,13 @@ export const siteConfig = {
     ],
   },
   contact: {
-    phoneDisplay: "+91 9180472316",
-    phoneHref: "tel:+919180472316",
-    email: "Adithyalsgowda@gmail.com",
-    emailHref: "mailto:Adithyalsgowda@gmail.com",
+    phones: [
+      { display: "+91 82772 35796", href: "tel:+918277235796" },
+      { display: "+91 63611 41714", href: "tel:+916361141714" },
+      { display: "+91 93535 28033", href: "tel:+919353528033" },
+    ] satisfies PhoneNumber[],
+    email: "archsthira@gmail.com",
+    emailHref: "mailto:archsthira@gmail.com",
     hours: "Mon–Sat 9:30 AM–6:30 PM IST",
     /** Street address intentionally omitted until provided. */
     address: null as string | null,
@@ -49,14 +57,16 @@ export const siteConfig = {
   /** Replace with verified client statistics when provided. */
   trustPoints: [
     {
-      id: "boutique-rooted",
-      title: "Boutique and locally rooted",
-      description: "Focused boutique practice rooted in Mysore's neighbourhoods.",
+      id: "transparent-documentation",
+      title: "Transparent documentation",
+      description:
+        "Clear paperwork, feasibility and valuation before you commit.",
     },
     {
       id: "local-roots",
       title: "Local roots in Mysore",
-      description: "Serving Chamundi, Jayalakshmipuram, Ring Road, Vijayanagar & Gokulam.",
+      description:
+        "Serving Chamundi, Jayalakshmipuram, Ring Road, Vijayanagar & Gokulam.",
     },
     {
       id: "land-to-handover",
@@ -66,7 +76,8 @@ export const siteConfig = {
     {
       id: "hands-on-leadership",
       title: "Hands-on leadership",
-      description: "Leadership stays directly involved, from land evaluation to key handover.",
+      description:
+        "Leadership stays directly involved, from land evaluation to key handover.",
     },
   ] satisfies TrustPoint[],
 } as const;

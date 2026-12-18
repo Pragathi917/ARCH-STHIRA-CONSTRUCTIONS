@@ -156,7 +156,7 @@ export function HeroSection() {
                 Mysore, Karnataka
               </p>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.08]">
-                From Land to Handover.
+                Land to Handover.
               </h1>
               <div className="h-px w-20 bg-gold/75" />
               <p className="text-ivory/80 text-base sm:text-lg max-w-xl leading-relaxed">

@@ -41,14 +41,16 @@ export function Footer() {
           <div className="md:col-span-4 space-y-3">
             <h2 className="font-serif text-lg text-gold">Contact</h2>
             <ul className="space-y-2 text-sm text-ivory/80">
-              <li>
-                <a
-                  href={siteConfig.contact.phoneHref}
-                  className="hover:text-gold transition-colors"
-                >
-                  {siteConfig.contact.phoneDisplay}
-                </a>
-              </li>
+              {siteConfig.contact.phones.map((phone) => (
+                <li key={phone.href}>
+                  <a
+                    href={phone.href}
+                    className="hover:text-gold transition-colors"
+                  >
+                    {phone.display}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href={siteConfig.contact.emailHref}

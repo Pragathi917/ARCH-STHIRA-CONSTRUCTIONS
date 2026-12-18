@@ -1,8 +1,8 @@
-import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/Button";
+import { CallMenu } from "@/components/ui/CallMenu";
 
 /**
- * Mobile-only sticky bottom bar with direct Call and Get a Quote actions.
+ * Mobile-only sticky bottom bar with Call menu and Get a Quote actions.
  */
 export function MobileBottomBar() {
   return (
@@ -12,13 +12,7 @@ export function MobileBottomBar() {
       aria-label="Quick contact actions"
     >
       <div className="grid grid-cols-2 gap-3">
-        <Button
-          href={siteConfig.contact.phoneHref}
-          variant="outlined"
-          className="w-full text-ivory"
-        >
-          Call
-        </Button>
+        <CallMenu buttonClassName="w-full text-ivory" />
         <Button href="/contact" variant="gold" className="w-full">
           Get a Quote
         </Button>

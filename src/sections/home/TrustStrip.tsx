@@ -3,10 +3,11 @@ import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/data/site";
 
 const TRUST_ICONS: Record<string, ReactNode> = {
-  "boutique-rooted": (
+  "transparent-documentation": (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-      <circle cx="12" cy="8" r="4" />
-      <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" />
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+      <path d="M14 3v6h6" />
+      <path d="M8 13h8M8 17h5" />
     </svg>
   ),
   "local-roots": (
