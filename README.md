@@ -45,20 +45,20 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment Variables
 
-Configure these variables in `.env.local` for local development and in **Vercel → Project Settings → Environment Variables** for production:
+`NEXT_PUBLIC_SITE_URL`, `ALLOW_INDEXING`, and the `NEXT_PUBLIC_SANITY_*` variables are read at **build time** during `npm run build` (static export). The server secrets (`RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, `SANITY_REVALIDATE_SECRET`) are **not** used by the Next.js static build and are reserved for Cloudflare Functions (Step 2 of migration):
 
-| Variable | Scope | Required in Production | `.env.local` Status | Purpose |
+| Variable | Scope | Used by Static Build | `.env.local` Status | Purpose |
 | --- | --- | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public | Recommended | Set | Canonical URL for `sitemap.xml`, `robots.txt`, and metadata |
-| `ALLOW_INDEXING` | Server-only | Optional (`"true"` on live domain) | Missing (`noindex`) | Set to `true` in Netlify when the real domain goes live, then redeploy |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Public | Yes | Set | Sanity project ID (`efxa9kpq`) |
-| `NEXT_PUBLIC_SANITY_DATASET` | Public | Yes | Set | Sanity dataset (`production`) |
-| `NEXT_PUBLIC_SANITY_API_VERSION` | Public | Optional (defaults to `2026-12-17`) | Set | Sanity GROQ API version |
-| `SANITY_REVALIDATE_SECRET` | Server-only | Yes (for webhook) | Set | Verifies `POST /api/revalidate` webhook signatures |
-| `RESEND_API_KEY` | Server-only | Yes | Set | Authenticates `POST /api/inquiry` with Resend |
-| `INQUIRY_TO_EMAIL` | Server-only | Yes | Set | Recipient email for website enquiries (`archsthira@gmail.com`) |
-| `INQUIRY_FROM_EMAIL` | Server-only | Optional | Missing (uses default) | Sender address (defaults to `ARCH STHIRA Website <onboarding@resend.dev>`) |
-| `USE_SEED_PROJECTS` | Server-only | Ignored in production | Set | Development-only flag (`true` forces local seed data) |
+| `NEXT_PUBLIC_SITE_URL` | Public (build time) | Yes | Set | Canonical URL for `sitemap.xml`, `robots.txt`, and metadata |
+| `ALLOW_INDEXING` | Build time | Yes (`"true"` on live domain) | Missing (`noindex`) | Set to `true` when the real domain goes live, then rebuild |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Public (build time) | Yes (required) | Set | Sanity project ID (`efxa9kpq`) |
+| `NEXT_PUBLIC_SANITY_DATASET` | Public (build time) | Yes (required) | Set | Sanity dataset (`production`) |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Public (build time) | Optional (defaults to `2026-12-17`) | Set | Sanity GROQ API version |
+| `SANITY_REVALIDATE_SECRET` | Server-only (Step 2) | No | Set | Reserved for Cloudflare webhook verification |
+| `RESEND_API_KEY` | Server-only (Step 2) | No | Set | Reserved for Cloudflare Function `/api/inquiry` |
+| `INQUIRY_TO_EMAIL` | Server-only (Step 2) | No | Set | Recipient email for website enquiries (`archsthira@gmail.com`) |
+| `INQUIRY_FROM_EMAIL` | Server-only (Step 2) | No | Missing (uses default) | Sender address (defaults to `ARCH STHIRA Website <onboarding@resend.dev>`) |
+| `USE_SEED_PROJECTS` | Server-only (dev) | Ignored in production | Set | Development-only flag (`true` forces local seed data) |
 
 **Required in Vercel for production:** `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET`, `RESEND_API_KEY`, `INQUIRY_TO_EMAIL` (and `NEXT_PUBLIC_SITE_URL` once the custom domain is live).
 

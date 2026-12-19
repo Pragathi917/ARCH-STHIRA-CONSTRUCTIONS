@@ -123,6 +123,15 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
         return;
       }
 
+      if (response.status === 404) {
+        setStatus({
+          kind: "error",
+          message:
+            "Online form submission is not available in this static preview. Please call or email us directly using the details below.",
+        });
+        return;
+      }
+
       if (response.status === 503 && data?.code === "not_configured") {
         const mailtoUrl = buildMailtoUrl(values);
         setStatus({ kind: "mailto-fallback", mailtoUrl });

@@ -159,16 +159,7 @@ export async function getProjects(): Promise<Project[]> {
   }
 
   try {
-    const docs = await sanityClient.fetch<SanityProjectDoc[]>(
-      PROJECTS_QUERY,
-      {},
-      {
-        next: {
-          revalidate: 60,
-          tags: ["project"],
-        },
-      }
-    );
+    const docs = await sanityClient.fetch<SanityProjectDoc[]>(PROJECTS_QUERY);
 
     if (!Array.isArray(docs) || docs.length === 0) {
       return [];
