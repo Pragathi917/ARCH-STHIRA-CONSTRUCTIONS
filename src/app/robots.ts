@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const isVercelProduction = process.env.VERCEL_ENV === "production";
+  const allowIndexing = process.env.ALLOW_INDEXING === "true";
 
-  if (!isVercelProduction) {
+  if (!allowIndexing) {
     return {
       rules: {
         userAgent: "*",

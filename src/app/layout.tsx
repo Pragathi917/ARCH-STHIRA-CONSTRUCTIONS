@@ -20,6 +20,8 @@ const inter = Inter({
   display: "swap",
 });
 
+const allowIndexing = process.env.ALLOW_INDEXING === "true";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
@@ -27,6 +29,10 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.nameUpper}`,
   },
   description: siteConfig.description,
+  robots: {
+    index: allowIndexing,
+    follow: allowIndexing,
+  },
   openGraph: {
     siteName: siteConfig.nameUpper,
     type: "website",

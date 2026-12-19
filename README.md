@@ -41,6 +41,7 @@ Open [http://localhost:3000](http://localhost:3000).
 1. Import the repository in Vercel (framework preset: **Next.js**, root directory: `.`).
 2. Add the required production environment variables listed below in **Vercel → Project Settings → Environment Variables**.
 3. Deploy, then configure your custom domain, Resend domain verification, and the Sanity revalidation webhook.
+4. Launch checklist: set `ALLOW_INDEXING` to `true` in Netlify when the real domain goes live, then redeploy.
 
 ## Environment Variables
 
@@ -49,6 +50,7 @@ Configure these variables in `.env.local` for local development and in **Vercel 
 | Variable | Scope | Required in Production | `.env.local` Status | Purpose |
 | --- | --- | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public | Recommended | Set | Canonical URL for `sitemap.xml`, `robots.txt`, and metadata |
+| `ALLOW_INDEXING` | Server-only | Optional (`"true"` on live domain) | Missing (`noindex`) | Set to `true` in Netlify when the real domain goes live, then redeploy |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Public | Yes | Set | Sanity project ID (`efxa9kpq`) |
 | `NEXT_PUBLIC_SANITY_DATASET` | Public | Yes | Set | Sanity dataset (`production`) |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Public | Optional (defaults to `2026-12-17`) | Set | Sanity GROQ API version |
