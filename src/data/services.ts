@@ -38,7 +38,6 @@ export const services: ServiceItem[] = [
       "Retail arcades",
       "Office towers",
       "Commercial development",
-      "Ready-made compound construction",
     ],
   },
   {
@@ -80,6 +79,19 @@ export const services: ServiceItem[] = [
       "Site and project feasibility",
       "Property documentation support",
       "Valuation guidance",
+    ],
+  },
+  {
+    id: "compound",
+    title: "Ready-Made Compound Construction",
+    /** TODO: Confirm or extend summary and deliverables with the client. */
+    shortSummary:
+      "Ready-made compound wall construction for residential and commercial sites.",
+    summary:
+      "Ready-made compound construction tailored for plots and built properties.",
+    deliverables: [
+      "Ready-made compound walls",
+      "Ready-made compound construction",
     ],
   },
 ];

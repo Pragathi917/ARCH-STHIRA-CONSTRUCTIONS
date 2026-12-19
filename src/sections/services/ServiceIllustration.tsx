@@ -1,5 +1,5 @@
 /**
- * Five decorative blueprint-style SVG line illustrations for the Services explorer.
+ * Six decorative blueprint-style SVG line illustrations for the Services explorer.
  * Thin gold and ivory strokes on forest green, animated via .service-draw-line.
  */
 export function ServiceIllustration({ serviceId }: { serviceId: string }) {
@@ -173,6 +173,36 @@ export function ServiceIllustration({ serviceId }: { serviceId: string }) {
             {/* Feasibility arrow */}
             <line x1="128" y1="116" x2="232" y2="88" stroke="#F8F5EE" className="service-draw-line" />
             <polyline points="218,82 232,88 224,100" stroke="#C9A96E" className="service-draw-line" />
+          </g>
+        )}
+
+        {serviceId === "compound" && (
+          <g strokeWidth="1.35">
+            {/* Repeating pillars */}
+            <rect x="40" y="72" width="16" height="100" stroke="#F8F5EE" className="service-draw-line" />
+            <rect x="116" y="72" width="16" height="100" stroke="#F8F5EE" className="service-draw-line" />
+            <rect x="228" y="72" width="16" height="100" stroke="#F8F5EE" className="service-draw-line" />
+            <rect x="304" y="72" width="16" height="100" stroke="#F8F5EE" className="service-draw-line" />
+            {/* Pillar caps */}
+            <line x1="36" y1="72" x2="60" y2="72" stroke="#C9A96E" className="service-draw-line" />
+            <line x1="112" y1="72" x2="136" y2="72" stroke="#C9A96E" className="service-draw-line" />
+            <line x1="224" y1="72" x2="248" y2="72" stroke="#C9A96E" className="service-draw-line" />
+            <line x1="300" y1="72" x2="324" y2="72" stroke="#C9A96E" className="service-draw-line" />
+            {/* Wall panels with coping on top */}
+            <rect x="56" y="92" width="60" height="80" stroke="#C9A96E" className="service-draw-line" />
+            <line x1="56" y1="86" x2="116" y2="86" stroke="#C9A96E" className="service-draw-line" />
+            <rect x="244" y="92" width="60" height="80" stroke="#C9A96E" className="service-draw-line" />
+            <line x1="244" y1="86" x2="304" y2="86" stroke="#C9A96E" className="service-draw-line" />
+            {/* Precast panel infill lines */}
+            <line x1="56" y1="118" x2="116" y2="118" stroke="#F8F5EE" strokeOpacity="0.65" className="service-draw-line" />
+            <line x1="56" y1="145" x2="116" y2="145" stroke="#F8F5EE" strokeOpacity="0.65" className="service-draw-line" />
+            <line x1="244" y1="118" x2="304" y2="118" stroke="#F8F5EE" strokeOpacity="0.65" className="service-draw-line" />
+            <line x1="244" y1="145" x2="304" y2="145" stroke="#F8F5EE" strokeOpacity="0.65" className="service-draw-line" />
+            {/* Center gate */}
+            <rect x="136" y="88" width="88" height="84" stroke="#F8F5EE" className="service-draw-line" />
+            <line x1="180" y1="88" x2="180" y2="172" stroke="#C9A96E" className="service-draw-line" />
+            <line x1="158" y1="88" x2="158" y2="172" stroke="#C9A96E" strokeOpacity="0.65" className="service-draw-line" />
+            <line x1="202" y1="88" x2="202" y2="172" stroke="#C9A96E" strokeOpacity="0.65" className="service-draw-line" />
           </g>
         )}
       </svg>
