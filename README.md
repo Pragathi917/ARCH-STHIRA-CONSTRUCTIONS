@@ -115,7 +115,7 @@ cd studio
 npx sanity deploy
 ```
 
-After deploying, update the Studio URL placeholder in `docs/CLIENT-GUIDE.md`.
+Hosted Studio URL: [https://arch-sthira.sanity.studio](https://arch-sthira.sanity.studio) (documented in `docs/CLIENT-GUIDE.md`).
 
 ### Setting Up the Revalidation Webhook (After Deployment)
 

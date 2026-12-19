@@ -4,9 +4,9 @@ This guide explains how to add, edit, reorder, and remove projects in the **Expe
 
 ## 1. Signing In
 
-- **Studio URL:** `[PLACEHOLDER: https://archsthira.sanity.studio — replace with your deployed Studio URL]`
+- **Studio URL:** [https://arch-sthira.sanity.studio](https://arch-sthira.sanity.studio)
 - Open the Studio link above in your browser.
-- Sign in using the Google or email account invited to the ARCH STHIRA Sanity project.
+- Sign in using the **same email address that was invited** to the ARCH STHIRA Sanity project (role: **Administrator**).
 - Once signed in, click **Experience** on the left to see all projects.
 
 ## 2. Adding a New Project
