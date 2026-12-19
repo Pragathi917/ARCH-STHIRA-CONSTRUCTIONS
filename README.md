@@ -35,6 +35,24 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Environment Variables
+
+Configure these variables in `.env.local` for local development and in **Vercel → Project Settings → Environment Variables** for production:
+
+| Variable | Scope | Required in Production | `.env.local` Status | Purpose |
+| --- | --- | --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public | Recommended | Set | Canonical URL for `sitemap.xml`, `robots.txt`, and metadata |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Public | Yes | Set | Sanity project ID (`efxa9kpq`) |
+| `NEXT_PUBLIC_SANITY_DATASET` | Public | Yes | Set | Sanity dataset (`production`) |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Public | Optional (defaults to `2026-12-17`) | Set | Sanity GROQ API version |
+| `SANITY_REVALIDATE_SECRET` | Server-only | Yes (for webhook) | Set | Verifies `POST /api/revalidate` webhook signatures |
+| `RESEND_API_KEY` | Server-only | Yes | Set | Authenticates `POST /api/inquiry` with Resend |
+| `INQUIRY_TO_EMAIL` | Server-only | Yes | Set | Recipient email for website enquiries (`archsthira@gmail.com`) |
+| `INQUIRY_FROM_EMAIL` | Server-only | Optional | Missing (uses default) | Sender address (defaults to `ARCH STHIRA Website <onboarding@resend.dev>`) |
+| `USE_SEED_PROJECTS` | Server-only | Ignored in production | Set | Development-only flag (`true` forces local seed data) |
+
+**Required in Vercel for production:** `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET`, `RESEND_API_KEY`, `INQUIRY_TO_EMAIL` (and `NEXT_PUBLIC_SITE_URL` once the custom domain is live).
+
 ## Enquiry Email (Resend)
 
 The Contact form submits directly to `POST /api/inquiry`, which validates the input, runs spam checks (honeypot, minimum fill time, and a best-effort 5 requests / 10 minutes per-IP limiter), and sends an email via the Resend REST API.
