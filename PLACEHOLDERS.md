@@ -11,4 +11,4 @@ Replace or confirm each item below before pointing your custom domain to product
 - [ ] **Custom Domain & Resend Sender:** Connect your domain in Vercel, verify the domain in Resend, and set `INQUIRY_FROM_EMAIL` in Vercel to your verified domain sender address.
 - [ ] **Vercel Environment Variables:** Set `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET`, `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, and `NEXT_PUBLIC_SITE_URL` in **Vercel → Project Settings → Environment Variables**.
 - [ ] **Sanity Revalidation Webhook:** Create the GROQ-powered webhook (`_type == "project"`, Create/Update/Delete) in `sanity.io/manage` pointing to `https://<your-domain>/api/revalidate` with `SANITY_REVALIDATE_SECRET`.
-- [ ] **Privacy Policy Draft:** Review and approve the draft copy in `src/app/privacy/page.tsx` (`/privacy`) before launch.
+- [x] **Privacy Policy:** Client supplied final Privacy Policy text on 19 December 2026 (`src/app/privacy/page.tsx`).

@@ -34,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Editing Content
 
 - **Projects (Experience):** Managed in Sanity Studio (`./studio`).
-- **Site copy, services, process steps, phones, email, hours:** Managed in `src/data/site.ts` and `src/data/services.ts`.
+- **Site copy, services, process steps, phones, email, hours, privacy policy:** Managed in `src/data/site.ts`, `src/data/services.ts`, and `src/app/privacy/page.tsx` (final Privacy Policy text supplied by client on 19 December 2026).
 
 ## Deploy on Vercel
 

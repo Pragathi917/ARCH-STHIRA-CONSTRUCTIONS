@@ -74,7 +74,7 @@ export function Footer() {
               href="/privacy"
               className="min-h-11 inline-flex items-center hover:text-gold transition-colors"
             >
-              Privacy Policy (Draft)
+              Privacy Policy
             </Link>
             <p>
               {siteConfig.location.city}, {siteConfig.location.state},{" "}

@@ -38,6 +38,7 @@ export const services: ServiceItem[] = [
       "Retail arcades",
       "Office towers",
       "Commercial development",
+      "Ready-made compound construction",
     ],
   },
   {

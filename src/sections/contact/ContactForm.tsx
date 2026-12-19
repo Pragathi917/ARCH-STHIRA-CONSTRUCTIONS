@@ -413,13 +413,14 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
       </Button>
 
       <p className="text-xs text-charcoal-muted">
-        Your details are used only to respond to your enquiry.{" "}
+        By submitting this form you agree to our{" "}
         <Link
           href="/privacy"
           className="min-h-11 inline-flex items-center text-forest underline underline-offset-4 hover:text-gold-dark"
         >
-          Privacy Policy (Draft)
+          Privacy Policy
         </Link>
+        .
       </p>
 
       {status.kind === "submitted" && (
