@@ -84,14 +84,14 @@ export const services: ServiceItem[] = [
   {
     id: "compound",
     title: "Ready-Made Compound Construction",
-    /** TODO: Confirm or extend summary and deliverables with the client. */
     shortSummary:
-      "Ready-made compound wall construction for residential and commercial sites.",
+      "Precast, ready-made compound walls, and customised boundary wall construction.",
     summary:
-      "Ready-made compound construction tailored for plots and built properties.",
+      "Precast compound wall installation, ready-made compound wall construction, and customised boundary wall construction.",
     deliverables: [
-      "Ready-made compound walls",
-      "Ready-made compound construction",
+      "Precast compound wall installation",
+      "Ready-made compound wall construction",
+      "Customised boundary wall construction",
     ],
   },
 ];
