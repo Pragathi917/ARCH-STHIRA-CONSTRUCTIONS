@@ -68,4 +68,14 @@ export const seedProjects: Project[] = [
     status: "Placeholder",
     featured: false,
   },
+  ...Array.from({ length: 6 }, (_, idx) => ({
+    id: `temp-seed-${idx + 7}`,
+    slug: `temp-seed-${idx + 7}`,
+    title: `Placeholder Project ${idx + 7}`,
+    category: (["Residential", "Commercial", "Interiors", "Renovation"] as const)[idx % 4],
+    location: "Mysore",
+    summary: "Placeholder details: Temporary seed item for 12-project pagination verification.",
+    status: "Placeholder",
+    featured: false,
+  })),
 ];

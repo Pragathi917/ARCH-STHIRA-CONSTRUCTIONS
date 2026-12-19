@@ -334,9 +334,9 @@ export function ServiceExplorer() {
                       {isOpen && <ServiceIllustration serviceId={service.id} />}
 
                       <div>
-                        <h3 className="text-xs uppercase tracking-[0.2em] text-forest font-medium mb-2.5">
+                        <p className="text-xs uppercase tracking-[0.2em] text-forest font-medium mb-2.5">
                           Scope &amp; Deliverables
-                        </h3>
+                        </p>
                         <ul className="space-y-1.5 text-sm text-charcoal">
                           {service.deliverables.map((item) => (
                             <li key={item} className="flex items-start gap-2.5">

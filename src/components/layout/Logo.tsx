@@ -21,7 +21,7 @@ export function Logo({ variant = "light", className = "" }: LogoProps) {
     <Link
       href="/"
       aria-label={`${siteConfig.nameUpper} home`}
-      className={`inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
+      className={`inline-flex items-center min-h-11 gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
         isLight ? "text-ivory" : "text-forest"
       } ${className}`}
     >

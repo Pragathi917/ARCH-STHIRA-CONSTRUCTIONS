@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { services } from "@/data/services";
 import {
@@ -410,6 +411,16 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
       >
         {status.kind === "submitting" ? "Sending..." : "Request a Quote"}
       </Button>
+
+      <p className="text-xs text-charcoal-muted">
+        Your details are used only to respond to your enquiry.{" "}
+        <Link
+          href="/privacy"
+          className="min-h-11 inline-flex items-center text-forest underline underline-offset-4 hover:text-gold-dark"
+        >
+          Privacy Policy (Draft)
+        </Link>
+      </p>
 
       {status.kind === "submitted" && (
         <div

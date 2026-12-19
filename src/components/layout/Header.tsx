@@ -52,7 +52,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-sm tracking-wide transition-colors py-1 border-b ${
+                className={`min-h-11 inline-flex items-center text-sm tracking-wide transition-colors py-1 border-b focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                   active
                     ? "text-gold border-gold"
                     : "text-ivory/85 border-transparent hover:text-gold"

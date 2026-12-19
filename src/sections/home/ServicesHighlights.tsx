@@ -21,7 +21,7 @@ export function ServicesHighlights() {
           </div>
           <Link
             href="/services"
-            className="text-xs uppercase tracking-[0.2em] text-gold hover:text-gold-light transition-colors self-start sm:self-auto"
+            className="min-h-11 inline-flex items-center text-xs uppercase tracking-[0.2em] text-gold hover:text-gold-light transition-colors self-start sm:self-auto"
           >
             All Services →
           </Link>

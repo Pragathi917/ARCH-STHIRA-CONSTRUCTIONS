@@ -144,7 +144,7 @@ export function HeroSection() {
         }`}
     >
       <section
-        className={`${is3DActive ? "sticky top-0 h-[100svh]" : "relative min-h-[100svh]"
+        className={`${is3DActive ? "sticky top-0 min-h-[100svh]" : "relative min-h-[100svh]"
           } bg-forest-dark blueprint-grid text-ivory flex flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10 border-b border-gold/25`}
       >
         <Container className="relative flex-1 flex items-center">

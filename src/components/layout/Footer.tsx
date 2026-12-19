@@ -21,12 +21,12 @@ export function Footer() {
 
           <div className="md:col-span-3 space-y-3">
             <h2 className="font-serif text-lg text-gold">Quick Links</h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-0.5 text-sm">
               {siteConfig.navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-ivory/80 hover:text-gold transition-colors inline-block py-0.5"
+                    className="min-h-11 inline-flex items-center text-ivory/80 hover:text-gold transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -37,12 +37,12 @@ export function Footer() {
 
           <div className="md:col-span-4 space-y-3">
             <h2 className="font-serif text-lg text-gold">Contact</h2>
-            <ul className="space-y-2 text-sm text-ivory/80">
+            <ul className="space-y-0.5 text-sm text-ivory/80">
               {siteConfig.contact.phones.map((phone) => (
                 <li key={phone.href}>
                   <a
                     href={phone.href}
-                    className="hover:text-gold transition-colors"
+                    className="min-h-11 inline-flex items-center hover:text-gold transition-colors"
                   >
                     {phone.display}
                   </a>
@@ -51,7 +51,7 @@ export function Footer() {
               <li>
                 <a
                   href={siteConfig.contact.emailHref}
-                  className="hover:text-gold transition-colors break-all"
+                  className="min-h-11 inline-flex items-center hover:text-gold transition-colors break-all"
                 >
                   {siteConfig.contact.email}
                 </a>
@@ -69,10 +69,18 @@ export function Footer() {
           <p>
             © {siteConfig.copyrightYear} {siteConfig.nameUpper}. All rights reserved.
           </p>
-          <p>
-            {siteConfig.location.city}, {siteConfig.location.state},{" "}
-            {siteConfig.location.country}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Link
+              href="/privacy"
+              className="min-h-11 inline-flex items-center hover:text-gold transition-colors"
+            >
+              Privacy Policy (Draft)
+            </Link>
+            <p>
+              {siteConfig.location.city}, {siteConfig.location.state},{" "}
+              {siteConfig.location.country}
+            </p>
+          </div>
         </div>
       </Container>
     </footer>

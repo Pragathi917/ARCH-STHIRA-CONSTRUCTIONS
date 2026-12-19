@@ -9,6 +9,15 @@ import { CtaBand } from "@/sections/home/CtaBand";
 export const metadata: Metadata = {
   title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore & Mandya`,
   description: siteConfig.description,
+  openGraph: {
+    title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore & Mandya`,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore & Mandya`,
+    description: siteConfig.description,
+  },
 };
 
 export default function Home() {

@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore and Mandya.",
+  openGraph: {
+    title: "Services | ARCH STHIRA",
+    description:
+      "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore and Mandya.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services | ARCH STHIRA",
+    description:
+      "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore and Mandya.",
+  },
 };
 
 export default function ServicesPage() {

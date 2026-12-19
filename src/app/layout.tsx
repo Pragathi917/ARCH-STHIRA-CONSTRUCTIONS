@@ -31,12 +31,19 @@ export const metadata: Metadata = {
     siteName: siteConfig.nameUpper,
     type: "website",
     locale: "en_IN",
+    title: `${siteConfig.nameUpper} | Real Estate & Construction in Mysore & Mandya`,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.nameUpper} | Real Estate & Construction in Mysore & Mandya`,
+    description: siteConfig.description,
   },
 };
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "GeneralContractor",
   name: siteConfig.nameUpper,
   telephone: siteConfig.contact.phones.map((p) => p.display),
   email: siteConfig.contact.email,
@@ -60,9 +67,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cormorant.variable} ${inter.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-charcoal font-sans">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:bg-gold focus:text-forest-dark focus:font-medium focus:rounded-xs focus:outline-2 focus:outline-offset-2 focus:outline-ivory"
+        >
+          Skip to content
+        </a>
         <JsonLd data={localBusinessJsonLd} />
         <Header />
-        <div className="flex-1 flex flex-col">{children}</div>
+        <div id="main-content" className="flex-1 flex flex-col">
+          {children}
+        </div>
         <Footer />
         <MobileBottomBar />
       </body>

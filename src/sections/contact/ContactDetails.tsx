@@ -26,7 +26,7 @@ export function ContactDetails() {
               <div key={phone.href}>
                 <a
                   href={phone.href}
-                  className="text-base text-ivory hover:text-gold transition-colors"
+                  className="min-h-11 inline-flex items-center text-base text-ivory hover:text-gold transition-colors"
                 >
                   {phone.display}
                 </a>
@@ -42,7 +42,7 @@ export function ContactDetails() {
           <dd>
             <a
               href={siteConfig.contact.emailHref}
-              className="text-base text-ivory hover:text-gold transition-colors break-all"
+              className="min-h-11 inline-flex items-center text-base text-ivory hover:text-gold transition-colors break-all"
             >
               {siteConfig.contact.email}
             </a>

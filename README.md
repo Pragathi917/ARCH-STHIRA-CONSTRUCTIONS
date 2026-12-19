@@ -1,39 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARCH STHIRA Website
 
-## Getting Started
+Marketing and portfolio website for **ARCH STHIRA** (Real Estate, Construction & Interiors in Mysore & Mandya, Karnataka).
 
-First, run the development server:
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack, TypeScript)
+- **Styling:** Tailwind CSS v4 (`Cormorant Garamond` + `Inter` via `next/font`)
+- **3D Hero & Process:** Three.js + React Three Fiber + GSAP (`ScrollTrigger`), lazy-loaded and device-gated
+- **CMS:** Standalone Sanity Studio (`./studio`), queried via `next-sanity` + `@sanity/image-url`
+- **Email Delivery:** Resend REST API via `POST /api/inquiry`
+
+## Running Locally
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Folder Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/`: App Router pages (`/`, `/services`, `/process-experience`, `/contact`, `/privacy`), `opengraph-image.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, and API routes (`/api/inquiry`, `/api/revalidate`)
+- `src/3d/`: Modular procedural 3D villa, stage constants, and lazy `HeroCanvas`
+- `src/components/`: Layout (`Header`, `MobileNav`, `Footer`, `MobileBottomBar`) and UI (`Button`, `CallMenu`, `ProjectCard`, `ProjectLightbox`)
+- `src/data/`: Static site configuration (`site.ts`), services & process steps (`services.ts`), and dev-only seed projects (`projects.ts`)
+- `src/lib/`: Data access layer (`projects.ts`), Sanity client/queries/images (`sanity/`), inquiry validation (`inquiry.ts`), and device capability check (`device.ts`)
+- `src/sections/`: Page sections (`home/`, `services/`, `process-experience/`, `projects/`, `contact/`)
+- `studio/`: Standalone Sanity Studio (excluded from Next.js build, lint, and tsconfig)
+- `docs/CLIENT-GUIDE.md`: Plain-language guide for managing Experience projects in Sanity
 
-## Learn More
+## Editing Content
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Projects (Experience):** Managed in Sanity Studio (`./studio`).
+- **Site copy, services, process steps, phones, email, hours:** Managed in `src/data/site.ts` and `src/data/services.ts`.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import the repository in Vercel (framework preset: **Next.js**, root directory: `.`).
+2. Add the required production environment variables listed below in **Vercel → Project Settings → Environment Variables**.
+3. Deploy, then configure your custom domain, Resend domain verification, and the Sanity revalidation webhook.
 
 ## Environment Variables
 
