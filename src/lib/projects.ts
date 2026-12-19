@@ -130,17 +130,32 @@ function mapSanityDocToProject(doc: SanityProjectDoc): Project {
   };
 }
 
-function shouldUseSeedData(): boolean {
+function isProductionEnv(): boolean {
+  return process.env.NODE_ENV === "production";
+}
+
+function shouldUseSeedDataInDev(): boolean {
+  if (isProductionEnv()) return false;
   return process.env.USE_SEED_PROJECTS === "true" || !hasSanityEnv();
 }
 
 /**
- * Returns all projects from Sanity (or local seed data when USE_SEED_PROJECTS=true
- * or Sanity env vars are missing). Falls back to seed data on fetch errors.
+ * Returns all projects from Sanity.
+ * - In development: uses local seed data when USE_SEED_PROJECTS=true, env vars
+ *   are missing, or Sanity fetch fails.
+ * - In production: ignores USE_SEED_PROJECTS, requires Sanity env vars, and
+ *   re-throws fetch errors so Next.js keeps serving the last good ISR page or
+ *   fails the initial build loudly instead of publishing placeholders.
  */
 export async function getProjects(): Promise<Project[]> {
-  if (shouldUseSeedData() || !sanityClient) {
+  if (shouldUseSeedDataInDev()) {
     return seedProjects;
+  }
+
+  if (!hasSanityEnv() || !sanityClient) {
+    throw new Error(
+      "Sanity environment variables (NEXT_PUBLIC_SANITY_PROJECT_ID and NEXT_PUBLIC_SANITY_DATASET) are required in production."
+    );
   }
 
   try {
@@ -161,10 +176,10 @@ export async function getProjects(): Promise<Project[]> {
 
     return docs.map(mapSanityDocToProject);
   } catch (error) {
-    console.error(
-      "Failed to fetch projects from Sanity; falling back to seed data:",
-      error
-    );
+    console.error("Failed to fetch projects from Sanity:", error);
+    if (isProductionEnv()) {
+      throw error;
+    }
     return seedProjects;
   }
 }

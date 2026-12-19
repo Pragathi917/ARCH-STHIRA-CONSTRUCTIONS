@@ -43,3 +43,13 @@ This guide explains how to add, edit, reorder, and remove projects in the **Expe
 - **Reorder:** Update the **Display Order** number on your projects (lower numbers appear first) and click **Publish**.
 - **Hide temporarily (Unpublish):** Open the project, click the `...` menu next to **Publish**, and choose **Unpublish**. The project stays saved in the Studio as a draft and is removed from the live website.
 - **Delete permanently:** Open the project, click the `...` menu next to **Publish**, and choose **Delete**.
+
+## 6. How Projects Appear on the Website
+
+- **Categories & Filters:** On the **Process & Experience** page, category filter buttons (such as *Residential* or *Commercial*) appear automatically only for categories that currently have at least one published project.
+- **Featured Projects:** Projects with **Show on Home Page** turned on appear on the Home page (up to 3). In the **Our Experience** gallery on desktop, the first featured project is highlighted as a larger, two-column feature card when 3 or more projects are shown.
+- **Gallery & Image Order:** Clicking any project card opens a full-screen photo lightbox. Photos always appear in this order:
+  1. **Main Cover Photo** first
+  2. **Additional Photos** in the exact order you arranged them in the Studio (drag to reorder in the **Additional Photos** grid)
+- **Pagination:** The **Our Experience** gallery shows 9 projects initially, with a **Show more** button when you have more than 9 published projects.
+

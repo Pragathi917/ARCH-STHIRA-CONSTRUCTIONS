@@ -64,7 +64,17 @@ Copy `.env.example` to `.env.local` and configure:
 - `NEXT_PUBLIC_SANITY_DATASET`: `production`
 - `NEXT_PUBLIC_SANITY_API_VERSION`: API version date (e.g. `2026-12-17`)
 - `SANITY_REVALIDATE_SECRET`: Random secret string used to verify Sanity webhook signatures at `/api/revalidate`
-- `USE_SEED_PROJECTS`: Set to `true` to force local placeholder seed data from `src/data/projects.ts` instead of querying Sanity
+- `USE_SEED_PROJECTS`: Set to `true` in **development only** to force local placeholder seed data from `src/data/projects.ts` instead of querying Sanity. Ignored in production builds.
+
+### Production Safety
+
+- Production builds (`NODE_ENV === "production"`) ignore `USE_SEED_PROJECTS` and require `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` to be set, failing loudly if missing.
+- In production, Sanity fetch errors are logged server-side and re-thrown (never substituted with placeholder seed data) so Next.js continues serving the last successfully generated ISR page or fails an initial uncached build rather than publishing placeholders.
+
+### What Is and Is Not Editable in Sanity
+
+- **Editable in Sanity Studio (`Experience`):** Project title, slug, category, location, year, status, summary, cover photo (+ alt text), gallery photos (+ alt text and captions), `featured` flag, and `displayOrder`.
+- **Not editable in Sanity Studio (managed in code under `src/data/`):** Home hero, Services, Process steps, Trust Strip, Contact phone numbers/email/hours, Navigation links, and Footer.
 
 ### Running the Studio Locally
 
