@@ -35,6 +35,23 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Enquiry Email (Resend)
+
+The Contact form submits directly to `POST /api/inquiry`, which validates the input, runs spam checks (honeypot, minimum fill time, and a best-effort 5 requests / 10 minutes per-IP limiter), and sends an email via the Resend REST API.
+
+### Environment Variables
+
+Set these server-side variables in `.env.local` locally and in **Vercel → Project Settings → Environment Variables** for production:
+
+- `RESEND_API_KEY`: Your Resend API key (when unset locally, `/api/inquiry` returns `503` `not_configured` and the form falls back to a prefilled `mailto:` link).
+- `INQUIRY_TO_EMAIL`: Recipient address for enquiries (e.g. `archsthira@gmail.com`).
+- `INQUIRY_FROM_EMAIL` (optional): Sender address, defaulting to `ARCH STHIRA Website <onboarding@resend.dev>`.
+
+### Verifying Your Domain in Resend Later
+
+1. In the Resend dashboard, add your custom domain and publish the DNS records (SPF/DKIM) at your domain registrar.
+2. Once verified, update `INQUIRY_FROM_EMAIL` in Vercel (e.g. `ARCH STHIRA Website <enquiries@yourdomain.com>`) and redeploy.
+
 ## CMS (Sanity Studio & Revalidation)
 
 The **Experience** (projects) section is backed by a standalone Sanity Studio in `./studio` (Project ID: `efxa9kpq`, Dataset: `production`). The Studio is intentionally kept separate from the Next.js app bundle.

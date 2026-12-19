@@ -1,21 +1,16 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/data/site";
 import { services } from "@/data/services";
+import {
+  ALLOWED_REQUIREMENT_TYPES,
+  TIMELINE_OPTIONS,
+  validateInquiry,
+  type InquiryErrors,
+  type InquiryPayload,
+} from "@/lib/inquiry";
 import { Button } from "@/components/ui/Button";
-
-interface FormValues {
-  name: string;
-  phone: string;
-  requirementType: string;
-  plotLocation: string;
-  approximateArea: string;
-  timeline: string;
-  message: string;
-}
-
-type FormErrors = Partial<Record<keyof FormValues, string>>;
 
 type SubmitStatus =
   | { kind: "idle" }
@@ -24,53 +19,17 @@ type SubmitStatus =
   | { kind: "mailto-fallback"; mailtoUrl: string }
   | { kind: "error"; message: string };
 
-const TIMELINE_OPTIONS = [
-  "Immediate (within 1 month)",
-  "1–3 Months",
-  "3–6 Months",
-  "6+ Months / Exploratory",
-];
-
-const INITIAL_VALUES: FormValues = {
+const INITIAL_VALUES: InquiryPayload = {
   name: "",
   phone: "",
-  requirementType: services[0]?.title ?? "Residential Construction",
+  requirementType: ALLOWED_REQUIREMENT_TYPES[0] ?? "Residential Construction",
   plotLocation: "",
   approximateArea: "",
   timeline: TIMELINE_OPTIONS[1],
   message: "",
 };
 
-function validateForm(values: FormValues): FormErrors {
-  const errors: FormErrors = {};
-
-  if (!values.name.trim()) {
-    errors.name = "Please enter your name.";
-  }
-
-  const cleanedPhone = values.phone.replace(/[\s\-()]/g, "");
-  if (!cleanedPhone) {
-    errors.phone = "Please enter a phone number.";
-  } else if (!/^\+?\d{8,15}$/.test(cleanedPhone)) {
-    errors.phone = "Please enter a valid phone number (8 to 15 digits).";
-  }
-
-  if (!values.requirementType.trim()) {
-    errors.requirementType = "Please select a requirement type.";
-  }
-
-  if (!values.plotLocation.trim()) {
-    errors.plotLocation = "Please enter the plot or site location.";
-  }
-
-  if (!values.approximateArea.trim()) {
-    errors.approximateArea = "Please enter an approximate area (e.g. 1200 sq ft).";
-  }
-
-  return errors;
-}
-
-function buildMailtoUrl(values: FormValues): string {
+function buildMailtoUrl(values: InquiryPayload): string {
   const subject = `[${siteConfig.nameUpper}] Project Inquiry: ${values.requirementType} — ${values.name}`;
   const bodyLines = [
     `Inquiry for: ${siteConfig.nameUpper}`,
@@ -92,16 +51,19 @@ const INPUT_BASE =
   "w-full min-h-11 px-3.5 py-2.5 bg-ivory border border-gold/45 text-charcoal text-sm rounded-xs focus:outline-2 focus:outline-offset-0 focus:outline-forest placeholder:text-charcoal-muted/60";
 
 /**
- * Reusable project inquiry form with client-side validation.
- * Submits JSON to NEXT_PUBLIC_FORM_ENDPOINT when configured, or falls back
- * to a prefilled mailto: link without faking a server success state.
+ * Reusable project inquiry form with client-side validation, spam guards,
+ * and server-side Resend submission via /api/inquiry.
  */
 export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [values, setValues] = useState<InquiryPayload>(INITIAL_VALUES);
+  const [website, setWebsite] = useState("");
+  const [errors, setErrors] = useState<InquiryErrors>({});
   const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
+  const startedAtRef = useRef<number>(0);
 
   useEffect(() => {
+    startedAtRef.current = Date.now();
+
     const param = new URLSearchParams(window.location.search).get("service");
     if (!param) return;
     const matched = services.find((service) => service.id === param);
@@ -113,9 +75,9 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const updateField = <K extends keyof FormValues>(
+  const updateField = <K extends keyof InquiryPayload>(
     field: K,
-    value: FormValues[K]
+    value: InquiryPayload[K]
   ) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
@@ -123,9 +85,8 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
     }
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const validationErrors = validateForm(values);
+  const submitInquiry = async () => {
+    const validationErrors = validateInquiry(values);
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -133,45 +94,88 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
       return;
     }
 
-    const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
-
-    if (!endpoint) {
-      const mailtoUrl = buildMailtoUrl(values);
-      setStatus({ kind: "mailto-fallback", mailtoUrl });
-      window.location.href = mailtoUrl;
-      return;
-    }
-
     setStatus({ kind: "submitting" });
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          website,
+          startedAt: startedAtRef.current,
+        }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Request failed with status ${response.status}`);
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        code?: string;
+        message?: string;
+        errors?: InquiryErrors;
+      } | null;
+
+      if (response.ok) {
+        setStatus({ kind: "submitted" });
+        setValues(INITIAL_VALUES);
+        setWebsite("");
+        setErrors({});
+        startedAtRef.current = Date.now();
+        return;
       }
 
-      setStatus({ kind: "submitted" });
-      setValues(INITIAL_VALUES);
-      setErrors({});
+      if (response.status === 503 && data?.code === "not_configured") {
+        const mailtoUrl = buildMailtoUrl(values);
+        setStatus({ kind: "mailto-fallback", mailtoUrl });
+        window.location.href = mailtoUrl;
+        return;
+      }
+
+      if (response.status === 400 && data?.errors) {
+        setErrors(data.errors);
+      }
+
+      setStatus({
+        kind: "error",
+        message:
+          data?.message ||
+          "We could not send your enquiry right now. Please try again or reach us by phone or email.",
+      });
     } catch {
       setStatus({
         kind: "error",
         message:
-          "We could not submit your inquiry right now. Please call or email us directly.",
+          "We could not send your enquiry right now. Please try again or reach us by phone or email.",
       });
     }
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    await submitInquiry();
   };
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 bg-ivory border border-gold/30 p-6 sm:p-8 rounded-xs"
+      className="relative space-y-5 bg-ivory border border-gold/30 p-6 sm:p-8 rounded-xs"
     >
+      {/* Visually hidden honeypot field for spam protection */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] w-px h-px overflow-hidden opacity-0 pointer-events-none"
+      >
+        <label htmlFor={`${idPrefix}-website`}>Website</label>
+        <input
+          id={`${idPrefix}-website`}
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label
@@ -186,6 +190,7 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
             type="text"
             autoComplete="name"
             required
+            maxLength={80}
             value={values.name}
             onChange={(e) => updateField("name", e.target.value)}
             aria-invalid={Boolean(errors.name)}
@@ -257,12 +262,11 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
             }
             className={INPUT_BASE}
           >
-            {services.map((service) => (
-              <option key={service.id} value={service.title}>
-                {service.title}
+            {ALLOWED_REQUIREMENT_TYPES.map((option) => (
+              <option key={option} value={option}>
+                {option}
               </option>
             ))}
-            <option value="Other">Other</option>
           </select>
           {errors.requirementType && (
             <p
@@ -311,6 +315,7 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
             name="plotLocation"
             type="text"
             required
+            maxLength={120}
             value={values.plotLocation}
             onChange={(e) => updateField("plotLocation", e.target.value)}
             aria-invalid={Boolean(errors.plotLocation)}
@@ -343,6 +348,7 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
             name="approximateArea"
             type="text"
             required
+            maxLength={60}
             value={values.approximateArea}
             onChange={(e) => updateField("approximateArea", e.target.value)}
             aria-invalid={Boolean(errors.approximateArea)}
@@ -375,11 +381,25 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
           id={`${idPrefix}-message`}
           name="message"
           rows={4}
+          maxLength={1000}
           value={values.message}
           onChange={(e) => updateField("message", e.target.value)}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={
+            errors.message ? `${idPrefix}-message-error` : undefined
+          }
           placeholder="Share any brief details about your site or requirement..."
           className={`${INPUT_BASE} min-h-24`}
         />
+        {errors.message && (
+          <p
+            id={`${idPrefix}-message-error`}
+            role="alert"
+            className="mt-1.5 text-xs text-red-700"
+          >
+            {errors.message}
+          </p>
+        )}
       </div>
 
       <Button
@@ -388,16 +408,29 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
         disabled={status.kind === "submitting"}
         className="w-full sm:w-auto"
       >
-        {status.kind === "submitting" ? "Sending Inquiry..." : "Request a Quote"}
+        {status.kind === "submitting" ? "Sending..." : "Request a Quote"}
       </Button>
 
       {status.kind === "submitted" && (
         <div
           role="status"
-          className="p-4 border border-forest/30 bg-forest/5 text-sm text-forest"
+          className="p-4 border border-forest/30 bg-forest/5 text-sm text-forest space-y-2.5"
         >
-          Thank you. Your inquiry has been submitted and we will get back to you
-          during office hours ({siteConfig.contact.hours}).
+          <p className="font-medium">
+            Thank you. We have received your enquiry and will contact you soon.
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <span className="text-charcoal-muted">Or call us directly:</span>
+            {siteConfig.contact.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="font-medium text-forest underline underline-offset-4 hover:text-gold-dark"
+              >
+                {phone.display}
+              </a>
+            ))}
+          </div>
         </div>
       )}
 
@@ -407,8 +440,8 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
           className="p-4 border border-gold/50 bg-ivory-dark text-sm text-charcoal space-y-2"
         >
           <p>
-            Online form submission is not configured yet, so we opened your
-            email app with your inquiry details prefilled to{" "}
+            Direct email delivery is not configured in this environment, so we
+            opened your email app with your enquiry details prefilled to{" "}
             <span className="font-medium">{siteConfig.contact.email}</span>.
           </p>
           <p>
@@ -427,9 +460,37 @@ export function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
       {status.kind === "error" && (
         <div
           role="alert"
-          className="p-4 border border-red-300 bg-red-50 text-sm text-red-800"
+          className="p-4 border border-red-300 bg-red-50 text-sm text-red-900 space-y-3"
         >
-          {status.message}
+          <p>{status.message}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                void submitInquiry();
+              }}
+              className="min-h-9 px-3 py-1.5 text-xs uppercase tracking-[0.15em] font-medium border border-red-400 bg-white text-red-900 hover:bg-red-100 rounded-xs cursor-pointer"
+            >
+              Retry
+            </button>
+            <a
+              href={siteConfig.contact.emailHref}
+              className="text-xs underline underline-offset-4 text-red-900"
+            >
+              {siteConfig.contact.email}
+            </a>
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            {siteConfig.contact.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="underline underline-offset-4 text-red-900"
+              >
+                {phone.display}
+              </a>
+            ))}
+          </div>
         </div>
       )}
     </form>
