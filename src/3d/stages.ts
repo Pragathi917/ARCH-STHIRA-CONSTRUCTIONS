@@ -54,3 +54,29 @@ export function getStageIndex(progress: number): number {
   if (p < STAGE_RANGES.dusk[0]) return 4;
   return 5;
 }
+
+/**
+ * Villa build progress targets corresponding to the 5 process steps in src/data/services.ts:
+ * 01 Land Evaluation -> 0.06
+ * 02 Design & Approvals -> 0.20
+ * 03 Construction -> 0.55
+ * 04 Interiors -> 0.82
+ * 05 Handover -> 1.00
+ */
+export const PROCESS_STEP_TARGETS = [0.06, 0.2, 0.55, 0.82, 1.0] as const;
+
+export function interpolateProcessProgress(scrollProgress: number): number {
+  const p = clamp01(scrollProgress);
+  const last = PROCESS_STEP_TARGETS.length - 1;
+  const scaled = p * last;
+  const index = Math.min(last - 1, Math.floor(scaled));
+  const frac = scaled - index;
+  const start = PROCESS_STEP_TARGETS[index];
+  const end = PROCESS_STEP_TARGETS[index + 1];
+  return start + (end - start) * frac;
+}
+
+export function getProcessStepIndex(scrollProgress: number): number {
+  const p = clamp01(scrollProgress);
+  return Math.round(p * (PROCESS_STEP_TARGETS.length - 1));
+}

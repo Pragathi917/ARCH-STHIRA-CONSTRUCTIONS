@@ -15,6 +15,7 @@ interface HeroCanvasProps {
   onFirstFrame?: () => void;
   onActiveChange?: (active: boolean) => void;
   onInvalidateReady?: (invalidate: () => void) => void;
+  className?: string;
 }
 
 /**
@@ -27,6 +28,7 @@ export function HeroCanvas({
   onFirstFrame,
   onActiveChange,
   onInvalidateReady,
+  className = "relative w-full h-[280px] sm:h-[360px] lg:h-[440px]",
 }: HeroCanvasProps) {
   const [shouldMount3D, setShouldMount3D] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
@@ -46,7 +48,7 @@ export function HeroCanvas({
   const showCanvas = shouldMount3D && !contextLost;
 
   return (
-    <div className="relative w-full h-[280px] sm:h-[360px] lg:h-[440px]">
+    <div className={className}>
       {/* Static poster always rendered first; stays visible as fallback */}
       <div
         className={`absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${

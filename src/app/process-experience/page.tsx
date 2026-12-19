@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { ProcessSteps } from "@/sections/shared/ProcessSteps";
+import { ProcessTimeline } from "@/sections/process-experience/ProcessTimeline";
 import { ProjectFilterGrid } from "@/sections/projects/ProjectFilterGrid";
 import { getProjectCategories, getProjects } from "@/lib/projects";
 
@@ -24,7 +24,7 @@ export default async function ProcessExperiencePage() {
         description="A structured Land to Handover workflow paired with representative work across Mysore and Mandya."
       />
 
-      <ProcessSteps id="process" />
+      <ProcessTimeline id="process" />
 
       <ProjectFilterGrid
         id="experience"
