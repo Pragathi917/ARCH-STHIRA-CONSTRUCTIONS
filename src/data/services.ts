@@ -38,6 +38,7 @@ export const services: ServiceItem[] = [
       "Retail arcades",
       "Office towers",
       "Commercial development",
+      "Steel structure construction",
     ],
   },
   {
@@ -83,15 +84,15 @@ export const services: ServiceItem[] = [
   },
   {
     id: "compound",
-    title: "Ready-Made Compound Construction",
+    title: "Precast Compound Construction",
     shortSummary:
-      "Precast, ready-made compound walls, and customised boundary wall construction.",
+      "Precast compound boundaries, farmhouses, brick compound walls, and pillars.",
     summary:
-      "Precast compound wall installation, ready-made compound wall construction, and customised boundary wall construction.",
+      "Precast compound boundary, precast compound farmhouse, and precast materials, brick compound walls and pillars.",
     deliverables: [
-      "Precast compound wall installation",
-      "Ready-made compound wall construction",
-      "Customised boundary wall construction",
+      "Precast compound boundary",
+      "Precast compound farmhouse",
+      "Precast materials, brick compound walls and pillars",
     ],
   },
 ];

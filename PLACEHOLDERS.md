@@ -12,4 +12,4 @@ Replace or confirm each item below before pointing your custom domain to product
 - [ ] **Cloudflare Environment Variables & Secrets:** Set build variables (`NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL`, `ALLOW_INDEXING=true` at launch) in Workers Builds, and set `RESEND_API_KEY` as a Worker secret (`INQUIRY_TO_EMAIL` and `INQUIRY_FROM_EMAIL` are in `wrangler.jsonc` `vars`).
 - [ ] **Sanity Deploy Hook:** Create a Cloudflare Workers Builds Deploy Hook and configure Sanity's webhook (`_type == "project"`, Create/Update/Delete) to POST to that Deploy Hook URL.
 - [x] **Privacy Policy:** Client supplied final Privacy Policy text on 19 December 2026 (`src/app/privacy/page.tsx`).
-- [x] **Ready-Made Compound Construction Copy:** Final summary and deliverables confirmed for the `compound` service in `src/data/services.ts`.
+- [x] **Precast Compound Construction Copy:** Final summary and deliverables confirmed for the `compound` service in `src/data/services.ts`.

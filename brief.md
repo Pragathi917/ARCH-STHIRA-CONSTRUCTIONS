@@ -7,7 +7,7 @@ Trust points: Transparent documentation, Local roots in Mysore & Mandya, Land to
 Hero headline: "Land to Handover."
 Contact: phones +91 82772 35796, +91 63611 41714, +91 93535 28033, email archsthira@gmail.com, hours Mon–Sat 9:30 AM–6:30 PM IST.
 
-Services: Residential (villas, housing projects, turnkey duplexes, modern homes); Commercial (retail arcades, office towers, commercial development); Interiors (residential/office fit-outs, modular kitchens/wardrobes, custom woodwork, 3D layouts, architectural lighting); Renovation & civil contracting (extensions, remodeling); Real Estate & land advisory (feasibility, documentation, valuation); Ready-Made Compound Construction (ready-made compound walls, ready-made compound construction).
+Services: Residential (villas, housing projects, turnkey duplexes, modern homes); Commercial (retail arcades, office towers, commercial development, steel structure construction); Interiors (residential/office fit-outs, modular kitchens/wardrobes, custom woodwork, 3D layouts, architectural lighting); Renovation & civil contracting (extensions, remodeling); Real Estate & land advisory (feasibility, documentation, valuation); Precast Compound Construction (precast compound boundary, precast compound farmhouse, precast materials, brick compound walls and pillars).
 
 Audience: homeowners/families, plot owners, commercial investors/businesses.
 Goals: 1) quote and site-consultation requests (form: requirement type, plot location, area, timeline) 2) phone/email enquiries 3) credibility and portfolio.
