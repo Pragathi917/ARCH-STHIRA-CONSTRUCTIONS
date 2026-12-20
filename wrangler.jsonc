@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "arch-sthira",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "INQUIRY_TO_EMAIL": "archsthira@gmail.com",
+    "INQUIRY_FROM_EMAIL": "ARCH STHIRA Website <onboarding@resend.dev>"
+  }
+}

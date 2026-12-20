@@ -22,7 +22,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Folder Structure
 
-- `src/app/`: App Router pages (`/`, `/services`, `/process-experience`, `/contact`, `/privacy`), `opengraph-image.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`, and API routes (`/api/inquiry`, `/api/revalidate`)
+- `src/app/`: App Router pages (`/`, `/services`, `/process-experience`, `/contact`, `/privacy`), `opengraph-image.tsx`, `not-found.tsx`, `robots.ts`, `sitemap.ts`
+- `worker/`: Cloudflare Worker (`index.ts`) handling `/api/inquiry` and serving static assets from `./out`
 - `src/3d/`: Modular procedural 3D villa, stage constants, and lazy `HeroCanvas`
 - `src/components/`: Layout (`Header`, `MobileNav`, `Footer`, `MobileBottomBar`) and UI (`Button`, `CallMenu`, `ProjectCard`, `ProjectLightbox`)
 - `src/data/`: Static site configuration (`site.ts`), services & process steps (`services.ts`), and dev-only seed projects (`projects.ts`)
@@ -45,7 +46,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment Variables
 
-`NEXT_PUBLIC_SITE_URL`, `ALLOW_INDEXING`, and the `NEXT_PUBLIC_SANITY_*` variables are read at **build time** during `npm run build` (static export). The server secrets (`RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, `SANITY_REVALIDATE_SECRET`) are **not** used by the Next.js static build and are reserved for Cloudflare Functions (Step 2 of migration):
+`NEXT_PUBLIC_SITE_URL`, `ALLOW_INDEXING`, and the `NEXT_PUBLIC_SANITY_*` variables are read at **build time** during `npm run build` (static export). The Worker runtime variables and secrets (`RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`) are used by `worker/index.ts` (see `wrangler.jsonc` and `.dev.vars.example`):
 
 | Variable | Scope | Used by Static Build | `.env.local` Status | Purpose |
 | --- | --- | --- | --- | --- |
@@ -54,10 +55,9 @@ Open [http://localhost:3000](http://localhost:3000).
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Public (build time) | Yes (required) | Set | Sanity project ID (`efxa9kpq`) |
 | `NEXT_PUBLIC_SANITY_DATASET` | Public (build time) | Yes (required) | Set | Sanity dataset (`production`) |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | Public (build time) | Optional (defaults to `2026-12-17`) | Set | Sanity GROQ API version |
-| `SANITY_REVALIDATE_SECRET` | Server-only (Step 2) | No | Set | Reserved for Cloudflare webhook verification |
-| `RESEND_API_KEY` | Server-only (Step 2) | No | Set | Reserved for Cloudflare Function `/api/inquiry` |
-| `INQUIRY_TO_EMAIL` | Server-only (Step 2) | No | Set | Recipient email for website enquiries (`archsthira@gmail.com`) |
-| `INQUIRY_FROM_EMAIL` | Server-only (Step 2) | No | Missing (uses default) | Sender address (defaults to `ARCH STHIRA Website <onboarding@resend.dev>`) |
+| `RESEND_API_KEY` | Worker Secret | No | Set | Authenticates `POST /api/inquiry` with Resend |
+| `INQUIRY_TO_EMAIL` | Worker `vars` (`wrangler.jsonc`) | No | Set | Recipient email for website enquiries (`archsthira@gmail.com`) |
+| `INQUIRY_FROM_EMAIL` | Worker `vars` (`wrangler.jsonc`) | No | Missing (uses default) | Sender address (`ARCH STHIRA Website <onboarding@resend.dev>`) |
 | `USE_SEED_PROJECTS` | Server-only (dev) | Ignored in production | Set | Development-only flag (`true` forces local seed data) |
 
 **Required in Vercel for production:** `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET`, `RESEND_API_KEY`, `INQUIRY_TO_EMAIL` (and `NEXT_PUBLIC_SITE_URL` once the custom domain is live).
@@ -90,7 +90,6 @@ Copy `.env.example` to `.env.local` and configure:
 - `NEXT_PUBLIC_SANITY_PROJECT_ID`: `efxa9kpq`
 - `NEXT_PUBLIC_SANITY_DATASET`: `production`
 - `NEXT_PUBLIC_SANITY_API_VERSION`: API version date (e.g. `2026-12-17`)
-- `SANITY_REVALIDATE_SECRET`: Random secret string used to verify Sanity webhook signatures at `/api/revalidate`
 - `USE_SEED_PROJECTS`: Set to `true` in **development only** to force local placeholder seed data from `src/data/projects.ts` instead of querying Sanity. Ignored in production builds.
 
 ### Production Safety
@@ -119,16 +118,16 @@ npx sanity deploy
 
 Hosted Studio URL: [https://arch-sthira.sanity.studio](https://arch-sthira.sanity.studio) (documented in `docs/CLIENT-GUIDE.md`).
 
-### Setting Up the Revalidation Webhook (After Deployment)
+### Setting Up the Rebuild Webhook (After Deployment)
 
-The Next.js app caches Sanity project queries for 60 seconds under the `"project"` cache tag and exposes `POST /api/revalidate` for instant updates:
+Because the site is statically exported and hosted on Cloudflare Workers with Static Assets, content updates in Sanity trigger a full rebuild via a **Cloudflare Workers Builds Deploy Hook**:
 
-1. Open [sanity.io/manage](https://www.sanity.io/manage) → project `efxa9kpq` → **API** → **Webhooks** → **Create webhook**.
-2. Set **Name** to `Revalidate Experience` and **URL** to `https://<your-deployed-domain>/api/revalidate`.
-3. Set **Dataset** to `production`.
-4. Under **Trigger on**, select **Create**, **Update**, and **Delete**.
-5. Set **Filter** (GROQ-powered) to `_type == "project"`.
-6. Set **Secret** to the exact value of `SANITY_REVALIDATE_SECRET` configured in your hosting environment.
+1. In Cloudflare Dashboard → **Workers & Pages** → `arch-sthira` → **Settings** → **Build** → **Deploy Hooks**, create a deploy hook targeting branch `main`.
+2. Open [sanity.io/manage](https://www.sanity.io/manage) → project `efxa9kpq` → **API** → **Webhooks** → **Create webhook**.
+3. Set **Name** to `Rebuild ARCH STHIRA` and **URL** to your Cloudflare Deploy Hook URL.
+4. Set **Dataset** to `production`.
+5. Under **Trigger on**, select **Create**, **Update**, and **Delete**.
+6. Set **Filter** (GROQ-powered) to `_type == "project"`.
 
 ### Adding a New Category or Field
 

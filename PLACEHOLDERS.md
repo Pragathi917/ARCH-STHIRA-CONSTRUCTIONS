@@ -9,7 +9,7 @@ Replace or confirm each item below before pointing your custom domain to product
 - [x] **Sanity Studio URL:** Deployed to [https://arch-sthira.sanity.studio](https://arch-sthira.sanity.studio) and documented in `docs/CLIENT-GUIDE.md` and `README.md`.
 - [ ] **Delete Test Projects & Publish Real Projects:** Remove any test entries in Sanity Studio (`Experience`) and publish real projects with landscape cover photos (≥ 1600px wide) and descriptive alt text.
 - [ ] **Custom Domain & Resend Sender:** Connect your domain in Vercel, verify the domain in Resend, and set `INQUIRY_FROM_EMAIL` in Vercel to your verified domain sender address.
-- [ ] **Vercel Environment Variables:** Set `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET`, `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, and `NEXT_PUBLIC_SITE_URL` in **Vercel → Project Settings → Environment Variables**.
-- [ ] **Sanity Revalidation Webhook:** Create the GROQ-powered webhook (`_type == "project"`, Create/Update/Delete) in `sanity.io/manage` pointing to `https://<your-domain>/api/revalidate` with `SANITY_REVALIDATE_SECRET`.
+- [ ] **Cloudflare Environment Variables & Secrets:** Set build variables (`NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL`, `ALLOW_INDEXING=true` at launch) in Workers Builds, and set `RESEND_API_KEY` as a Worker secret (`INQUIRY_TO_EMAIL` and `INQUIRY_FROM_EMAIL` are in `wrangler.jsonc` `vars`).
+- [ ] **Sanity Deploy Hook:** Create a Cloudflare Workers Builds Deploy Hook and configure Sanity's webhook (`_type == "project"`, Create/Update/Delete) to POST to that Deploy Hook URL.
 - [x] **Privacy Policy:** Client supplied final Privacy Policy text on 19 December 2026 (`src/app/privacy/page.tsx`).
 - [x] **Ready-Made Compound Construction Copy:** Final summary and deliverables confirmed for the `compound` service in `src/data/services.ts`.

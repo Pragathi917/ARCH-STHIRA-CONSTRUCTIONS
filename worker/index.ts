@@ -1,14 +1,20 @@
-import { NextRequest, NextResponse } from "next/server";
-import { siteConfig } from "@/data/site";
 import {
   toIndianTelHref,
   validateInquiry,
   type InquiryPayload,
-} from "@/lib/inquiry";
+} from "../src/lib/inquiry";
+
+export interface Env {
+  ASSETS: Fetcher;
+  RESEND_API_KEY?: string;
+  INQUIRY_TO_EMAIL?: string;
+  INQUIRY_FROM_EMAIL?: string;
+  RESEND_API_BASE?: string;
+}
 
 /**
  * Best-effort in-memory rate limiter (5 requests per IP per 10 minutes).
- * Note: state is per server instance and resets on cold starts/restarts.
+ * Note: state is per Worker isolate and resets on isolate eviction/redeploy.
  */
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
@@ -41,44 +47,57 @@ function asString(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
-export async function POST(req: NextRequest) {
+function apiJson(
+  body: Record<string, unknown>,
+  status: number,
+  extraHeaders?: Record<string, string>
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      ...extraHeaders,
+    },
+  });
+}
+
+async function handleInquiry(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "POST") {
+    return apiJson({ message: "Method not allowed." }, 405, { Allow: "POST" });
+  }
+
   let raw: Record<string, unknown>;
   try {
-    raw = (await req.json()) as Record<string, unknown>;
+    raw = (await request.json()) as Record<string, unknown>;
   } catch {
-    return NextResponse.json(
-      { message: "Invalid JSON request body." },
-      { status: 400 }
-    );
+    return apiJson({ message: "Invalid JSON request body." }, 400);
   }
 
   // Honeypot check: silently succeed without sending
   const website = asString(raw.website).trim();
   if (website.length > 0) {
-    return NextResponse.json({ ok: true });
+    return apiJson({ ok: true }, 200);
   }
 
   // Minimum fill time check (3 seconds)
   const startedAt = typeof raw.startedAt === "number" ? raw.startedAt : 0;
   if (!Number.isFinite(startedAt) || Date.now() - startedAt < 3000) {
-    return NextResponse.json(
+    return apiJson(
       { message: "Please take a moment to review your details and try again." },
-      { status: 400 }
+      400
     );
   }
 
-  // Best-effort per-instance IP rate limiting
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "unknown";
+  // Best-effort per-isolate IP rate limiting
+  const ip = request.headers.get("CF-Connecting-IP")?.trim() || "unknown";
   if (isRateLimited(ip)) {
-    return NextResponse.json(
+    return apiJson(
       {
         message:
           "Too many enquiries were sent recently. Please try again in a few minutes or call us directly.",
       },
-      { status: 429 }
+      429
     );
   }
 
@@ -94,28 +113,30 @@ export async function POST(req: NextRequest) {
 
   const errors = validateInquiry(payload);
   if (Object.keys(errors).length > 0) {
-    return NextResponse.json(
+    return apiJson(
       { message: "Please check the highlighted fields.", errors },
-      { status: 400 }
+      400
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
-    return NextResponse.json(
+  const apiKey = env.RESEND_API_KEY?.trim();
+  const toEmail = env.INQUIRY_TO_EMAIL?.trim();
+  if (!apiKey || !toEmail) {
+    return apiJson(
       {
         code: "not_configured",
         message: "Email delivery is not configured on this server.",
       },
-      { status: 503 }
+      503
     );
   }
 
-  const toEmail =
-    process.env.INQUIRY_TO_EMAIL?.trim() || siteConfig.contact.email;
   const fromEmail =
-    process.env.INQUIRY_FROM_EMAIL?.trim() ||
+    env.INQUIRY_FROM_EMAIL?.trim() ||
     "ARCH STHIRA Website <onboarding@resend.dev>";
+  const apiBase = (
+    env.RESEND_API_BASE?.trim() || "https://api.resend.com"
+  ).replace(/\/+$/, "");
 
   const trimmed = {
     name: payload.name.trim(),
@@ -189,7 +210,7 @@ export async function POST(req: NextRequest) {
   ].join("\n");
 
   try {
-    const resendRes = await fetch("https://api.resend.com/emails", {
+    const resendRes = await fetch(`${apiBase}/emails`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -205,23 +226,37 @@ export async function POST(req: NextRequest) {
     });
 
     if (!resendRes.ok) {
-      const errText = await resendRes.text();
-      console.error(
-        `Resend API error (${resendRes.status}):`,
-        errText.slice(0, 500)
-      );
-      return NextResponse.json(
+      console.error(`Resend API error (${resendRes.status})`);
+      return apiJson(
         { message: "We could not send your enquiry right now." },
-        { status: 502 }
+        502
       );
     }
 
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error("Failed to call Resend API:", error);
-    return NextResponse.json(
+    return apiJson({ ok: true }, 200);
+  } catch {
+    console.error("Failed to reach Resend API");
+    return apiJson(
       { message: "We could not send your enquiry right now." },
-      { status: 502 }
+      502
     );
   }
 }
+
+const worker: ExportedHandler<Env> = {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+
+    if (pathname === "/api/inquiry") {
+      return handleInquiry(request, env);
+    }
+
+    if (pathname.startsWith("/api/")) {
+      return apiJson({ message: "Not found." }, 404);
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};
+
+export default worker;

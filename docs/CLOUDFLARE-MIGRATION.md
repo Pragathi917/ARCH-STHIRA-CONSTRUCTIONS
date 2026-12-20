@@ -33,7 +33,13 @@ This document tracks the migration of **ARCH STHIRA** from dynamic Next.js hosti
 
 Because the site is statically exported, content changes in Sanity Studio require triggering a Cloudflare Pages rebuild (via a Cloudflare Deploy Hook called by Sanity's webhook on `project` create/update/delete) instead of Next.js ISR `revalidateTag`.
 
-## Upcoming Steps
+## Step 2: Cloudflare Worker with Static Assets
 
-- **Step 2 (Cloudflare Functions):** Convert `cloudflare-functions/api/inquiry/route.ts` into a Cloudflare Pages Function at `functions/api/inquiry.ts` using `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, and `INQUIRY_FROM_EMAIL`, and connect the Sanity publish webhook to a Cloudflare Pages Deploy Hook (replacing `/api/revalidate`).
-- **Step 3 (DNS & Launch):** Connect the custom domain in Cloudflare Pages, set `NEXT_PUBLIC_SITE_URL` and `ALLOW_INDEXING=true`, verify the Resend sending domain, and run final production checks.
+- **Hosting Architecture:** Cloudflare **Worker with Static Assets** (`wrangler.jsonc`), deployed via Workers Builds (Git).
+- **Static Assets:** `./out` bound to `ASSETS` with `not_found_handling: "404-page"` and `run_worker_first: ["/api/*"]`, so all pages, images, `_redirects`, and `_headers` are served as plain static assets without invoking the Worker.
+- **Enquiry API (`worker/index.ts`):** Handles `POST /api/inquiry` using Web APIs only, reusing `src/lib/inquiry.ts` via relative imports, with honeypot (`website`), `startedAt` ≥ 3s check, best-effort per-isolate rate limiting via `CF-Connecting-IP`, Resend REST API integration, and `Cache-Control: no-store`.
+- **Rebuilds:** Deleted `cloudflare-functions/` and `/api/revalidate` (`SANITY_REVALIDATE_SECRET` removed); Sanity publish webhooks will trigger a Cloudflare Workers Builds Deploy Hook directly.
+
+## Step 3 (DNS & Launch)
+
+- Connect the custom domain in Cloudflare Workers, set `NEXT_PUBLIC_SITE_URL` and `ALLOW_INDEXING=true` in Workers Builds variables, set `RESEND_API_KEY` as a Worker secret, verify the Resend sending domain, and wire the Sanity Deploy Hook.

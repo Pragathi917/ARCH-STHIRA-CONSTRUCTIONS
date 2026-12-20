@@ -1,4 +1,4 @@
-import { services } from "@/data/services";
+import { services } from "../data/services";
 
 export const TIMELINE_OPTIONS = [
   "Immediate (within 1 month)",

@@ -1,0 +1,7 @@
+# Local Wrangler secrets & overrides for `npm run cf:dev`
+# Copy to `.dev.vars` (gitignored). Never commit real keys.
+RESEND_API_KEY=
+INQUIRY_TO_EMAIL=archsthira@gmail.com
+INQUIRY_FROM_EMAIL="ARCH STHIRA Website <onboarding@resend.dev>"
+# Optional: override Resend API base URL for local mock testing
+# RESEND_API_BASE=http://127.0.0.1:4010
