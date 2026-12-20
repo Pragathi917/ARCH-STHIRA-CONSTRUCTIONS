@@ -1,6 +1,5 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "arch-sthira",
+  "name": "arch-sthira-constructions",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-20",
   "assets": {
