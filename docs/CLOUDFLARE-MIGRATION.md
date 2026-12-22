@@ -21,8 +21,10 @@ This document tracks the migration of **ARCH STHIRA** from dynamic Next.js hosti
    - Moved `src/app/api/inquiry/route.ts` and `src/app/api/revalidate/route.ts` out of `src/app/api/` into `cloudflare-functions/` because Next.js static export cannot bundle route handlers.
    - Updated `ContactForm` so a `404` response (when `/api/inquiry` is not yet deployed in static preview) shows the friendly error state with phone and email alternatives instead of a fake success.
 
-4. **Build-Time Sanity Fetching (`src/lib/sanity/client.ts`, `src/lib/projects.ts`):**
-   - Removed Next.js `revalidate` and `tags` fetch options and set `useCdn: false` so `npm run build` performs a fresh, non-CDN Sanity fetch at build time.
+4. **Build-Time Sanity Fetching (`src/lib/sanity/client.ts`, `src/lib/projects.ts`, `package.json`):**
+   - Configured `useCdn: false` and `perspective: "published"` on `sanityClient`, and removed Next.js `revalidate` / `tags` options.
+   - Note: Next.js `output: "export"` forbids `cache: "no-store"` (`NEXT_STATIC_GEN_BAILOUT`), and CI platforms (including Cloudflare Workers Builds) cache `.next/cache` between builds. Added `"build:cf": "rm -rf .next/cache && next build"` so every Cloudflare build clears `.next/cache/fetch-cache` and fetches fresh published data from Sanity.
+   - Set Cloudflare's **Build command** to `npm run build:cf` (keeping `npm run build` unchanged for local use).
    - Preserved production safety: `NODE_ENV === "production"` still fails the build loudly if Sanity env vars are missing or the fetch fails (no placeholder seed fallback in production).
 
 5. **Metadata Routes (`force-static`):**

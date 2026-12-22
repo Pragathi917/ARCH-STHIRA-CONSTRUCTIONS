@@ -12,5 +12,6 @@ export const sanityClient: SanityClient | null = hasSanityEnv()
       dataset: sanityDataset,
       apiVersion: sanityApiVersion,
       useCdn: false,
+      perspective: "published",
     })
   : null;

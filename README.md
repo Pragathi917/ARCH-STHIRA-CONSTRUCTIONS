@@ -37,12 +37,12 @@ Open [http://localhost:3000](http://localhost:3000).
 - **Projects (Experience):** Managed in Sanity Studio (`./studio`).
 - **Site copy, services, process steps, phones, email, hours, privacy policy:** Managed in `src/data/site.ts`, `src/data/services.ts`, and `src/app/privacy/page.tsx` (final Privacy Policy text supplied by client on 19 December 2026).
 
-## Deploy on Vercel
+## Deploy on Cloudflare Workers
 
-1. Import the repository in Vercel (framework preset: **Next.js**, root directory: `.`).
-2. Add the required production environment variables listed below in **Vercel → Project Settings → Environment Variables**.
-3. Deploy, then configure your custom domain, Resend domain verification, and the Sanity revalidation webhook.
-4. Launch checklist: set `ALLOW_INDEXING` to `true` in Netlify when the real domain goes live, then redeploy.
+1. Connect the repository in **Cloudflare Dashboard → Workers & Pages**.
+2. Set **Build command** to `npm run build:cf` (clears `.next/cache` before `next build` so Sanity Deploy Hook rebuilds always fetch fresh published data instead of reusing cached CI fetch responses) and **Deploy command** to `npx wrangler deploy`.
+3. Add the build variables (`NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL`, `ALLOW_INDEXING=true` at launch) and the `RESEND_API_KEY` Worker secret.
+4. Wire the Sanity publish webhook to a Cloudflare Workers Builds Deploy Hook.
 
 ## Environment Variables
 
