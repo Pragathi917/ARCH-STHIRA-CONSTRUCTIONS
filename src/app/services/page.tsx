@@ -4,23 +4,23 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { ServiceExplorer } from "@/sections/services/ServiceExplorer";
 
+const servicesDescription =
+  "Residential & commercial construction, interiors, renovation, land advisory, and precast compound construction in Mysore & Mandya.";
+
 export const metadata: Metadata = {
   title: "Services",
-  description:
-    "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore and Mandya.",
+  description: servicesDescription,
   alternates: {
     canonical: "/services",
   },
   openGraph: {
     title: "Services | ARCH STHIRA",
-    description:
-      "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore and Mandya.",
+    description: servicesDescription,
   },
   twitter: {
     card: "summary_large_image",
     title: "Services | ARCH STHIRA",
-    description:
-      "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore and Mandya.",
+    description: servicesDescription,
   },
 };
 

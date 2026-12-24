@@ -54,7 +54,7 @@ const localBusinessJsonLd = {
   url: siteConfig.siteUrl,
   logo: `${siteConfig.siteUrl}/brand/arch-sthira-lockup-dark.png`,
   image: `${siteConfig.siteUrl}/opengraph-image`,
-  telephone: siteConfig.contact.phones.map((p) => p.display),
+  telephone: siteConfig.contact.phones.map((p) => p.display.replace(/\s+/g, "")),
   email: siteConfig.contact.email,
   openingHours: "Mo-Sa 09:30-18:30",
   areaServed: ["Mysuru", "Mandya"],
