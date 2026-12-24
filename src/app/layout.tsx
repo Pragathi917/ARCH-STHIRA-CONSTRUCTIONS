@@ -51,19 +51,22 @@ const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
   name: siteConfig.nameUpper,
+  url: siteConfig.siteUrl,
+  logo: `${siteConfig.siteUrl}/brand/arch-sthira-lockup-dark.png`,
+  image: `${siteConfig.siteUrl}/opengraph-image`,
   telephone: siteConfig.contact.phones.map((p) => p.display),
   email: siteConfig.contact.email,
   openingHours: "Mo-Sa 09:30-18:30",
-  areaServed: [
-    {
-      "@type": "City",
-      name: "Mysore",
-    },
-    {
-      "@type": "City",
-      name: "Mandya",
-    },
-  ],
+  areaServed: ["Mysuru", "Mandya"],
+  ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
+  ...(siteConfig.contact.address
+    ? {
+        address: {
+          "@type": "PostalAddress",
+          ...siteConfig.contact.address,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

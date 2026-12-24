@@ -7,15 +7,18 @@ import { ExperienceHighlights } from "@/sections/home/ExperienceHighlights";
 import { CtaBand } from "@/sections/home/CtaBand";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore & Mandya`,
+  title: `${siteConfig.nameUpper} | Real Estate & Construction in Mysore & Mandya`,
   description: siteConfig.description,
+  alternates: {
+    canonical: `${siteConfig.siteUrl}/`,
+  },
   openGraph: {
-    title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore & Mandya`,
+    title: `${siteConfig.nameUpper} | Real Estate & Construction in Mysore & Mandya`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.nameUpper} | Real Estate, Construction & Interiors in Mysore & Mandya`,
+    title: `${siteConfig.nameUpper} | Real Estate & Construction in Mysore & Mandya`,
     description: siteConfig.description,
   },
 };

@@ -12,8 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
   ];
 
+  const lastModified = new Date();
+
   return routes.map((route) => ({
-    url: `${siteConfig.siteUrl}${route === "/" ? "" : route}`,
+    url: `${siteConfig.siteUrl}${route}`,
+    lastModified,
     changeFrequency: "monthly",
     priority: route === "/" ? 1 : route === "/privacy" ? 0.3 : 0.8,
   }));

@@ -7,17 +7,20 @@ import { getProjectCategories, getProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Process & Experience",
   description:
-    "How Arch Sthira delivers from Land to Handover, along with representative residential, commercial, interior, and renovation experience in Mysore and Mandya.",
+    "How Arch Sthira delivers from Land to Handover, with residential, commercial, interior, and renovation experience across Mysore and Mandya.",
+  alternates: {
+    canonical: "/process-experience",
+  },
   openGraph: {
     title: "Process & Experience | ARCH STHIRA",
     description:
-      "How Arch Sthira delivers from Land to Handover, along with representative residential, commercial, interior, and renovation experience in Mysore and Mandya.",
+      "How Arch Sthira delivers from Land to Handover, with residential, commercial, interior, and renovation experience across Mysore and Mandya.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Process & Experience | ARCH STHIRA",
     description:
-      "How Arch Sthira delivers from Land to Handover, along with representative residential, commercial, interior, and renovation experience in Mysore and Mandya.",
+      "How Arch Sthira delivers from Land to Handover, with residential, commercial, interior, and renovation experience across Mysore and Mandya.",
   },
 };
 

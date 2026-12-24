@@ -14,11 +14,22 @@ export interface PhoneNumber {
   href: string;
 }
 
+export interface PostalAddressConfig {
+  streetAddress?: string;
+  addressLocality?: string;
+  addressRegion?: string;
+  postalCode?: string;
+  addressCountry?: string;
+}
+
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://archsthira.in";
+const normalizedSiteUrl = rawSiteUrl.replace(/\/+$/, "").replace("://www.", "://");
+
 export const siteConfig = {
   name: "Arch Sthira",
   nameUpper: "ARCH STHIRA",
-  /** TODO: Replace placeholder URL once the production domain is purchased. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://archsthira.example.com",
+  siteUrl: normalizedSiteUrl,
+  sameAs: [] as string[],
   tagline: "Real Estate & Construction Built for Enduring Value.",
   positioning: "Land to Handover",
   description:
@@ -46,7 +57,7 @@ export const siteConfig = {
     emailHref: "mailto:archsthira@gmail.com",
     hours: "Mon–Sat 9:30 AM–6:30 PM IST",
     /** Street address intentionally omitted until provided. */
-    address: null as string | null,
+    address: null as PostalAddressConfig | null,
   },
   copyrightYear: 2026,
   navLinks: [

@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Residential construction, commercial development, interiors, renovation & civil contracting, and real estate & land advisory in Mysore and Mandya.",
+  alternates: {
+    canonical: "/services",
+  },
   openGraph: {
     title: "Services | ARCH STHIRA",
     description:

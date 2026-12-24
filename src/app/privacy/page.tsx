@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Privacy Policy for ARCH STHIRA explaining how enquiry details submitted through our website are collected and used.",
+  alternates: {
+    canonical: "/privacy",
+  },
   openGraph: {
     title: `Privacy Policy | ${siteConfig.nameUpper}`,
     description:

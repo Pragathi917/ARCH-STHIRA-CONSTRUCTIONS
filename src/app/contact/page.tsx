@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Request a quote or site consultation with Arch Sthira in Mysore and Mandya. Call us or send your project details.",
+  alternates: {
+    canonical: "/contact",
+  },
   openGraph: {
     title: "Contact | ARCH STHIRA",
     description:
